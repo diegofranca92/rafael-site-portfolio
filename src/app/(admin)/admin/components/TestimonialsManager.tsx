@@ -11,6 +11,7 @@ import {
 } from '@/src/lib/actions/testimonials'
 
 import type { Testimonial, TestimonialInput } from '@/src/types/testimonial'
+import { ImageUploader } from './ImageUploader'
 
 const emptyForm: TestimonialInput = {
   name: '',
@@ -286,6 +287,14 @@ export function TestimonialsManager({ initialTestimonials }: Props) {
                     value={form.image || ''}
                     onChange={e => handleChange('image', e.target.value)}
                     placeholder='https://...'
+                  />
+
+                  <ImageUploader
+                    label='Foto do depoente (opcional)'
+                    folder='depoimentos'
+                    value={form.image || ''}
+                    onChange={url => handleChange('image', url)}
+                    shape='avatar'
                   />
                 </div>
 

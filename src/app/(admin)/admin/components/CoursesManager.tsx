@@ -11,6 +11,7 @@ import {
 } from '@/src/lib/actions/courses'
 
 import type { Course, CourseInput } from '@/src/types/course'
+import { ImageUploader } from './ImageUploader'
 
 const emptyForm: CourseInput = {
   title: '',
@@ -293,6 +294,13 @@ export function CoursesManager({ initialCourses }: Props) {
                     className='w-full max-w-xs h-44 object-cover rounded-xl border border-base-300'
                   />
                 )}
+
+                <ImageUploader
+                  label='Imagem do curso'
+                  folder='cursos'
+                  value={form.image}
+                  onChange={url => handleChange('image', url)}
+                />
               </div>
 
               <div className='flex flex-col gap-2'>

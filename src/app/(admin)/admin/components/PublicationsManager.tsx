@@ -11,6 +11,7 @@ import {
 } from '@/src/lib/actions/publications'
 
 import type { Publication, PublicationInput } from '@/src/types/publication'
+import { ImageUploader } from './ImageUploader'
 
 const emptyForm: PublicationInput = {
   title: '',
@@ -318,6 +319,14 @@ export function PublicationsManager({ initialPublications }: Props) {
                     />
                   </div>
                 )}
+
+                <ImageUploader
+                  label='Imagem da publicação'
+                  folder='publicacoes'
+                  value={form.image}
+                  onChange={url => handleChange('image', url)}
+                  required
+                />
               </div>
 
               <div className='flex flex-col gap-2'>
