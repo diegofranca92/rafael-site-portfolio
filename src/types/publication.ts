@@ -5,6 +5,8 @@ export interface Publication {
   category: string
   institution: string
   image: string
+  imageFileId?: string
+  imageFilePath?: string
   alt: string
   link?: string
   order: number

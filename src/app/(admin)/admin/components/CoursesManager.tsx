@@ -16,6 +16,8 @@ const emptyForm: CourseInput = {
   title: '',
   description: '',
   image: '',
+  imageFileId: '',
+  imageFilePath: '',
   badge: '',
   tags: [],
   link: '',

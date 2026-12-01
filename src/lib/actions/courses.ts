@@ -7,6 +7,7 @@ import type { Course, CourseInput } from '@/src/types/course'
 import { FieldValue, Timestamp } from 'firebase-admin/firestore'
 
 import { revalidatePath } from 'next/cache'
+import { deleteImageKitFile } from '../imagekit/delete'
 
 const COLLECTION = 'cursos'
 
@@ -58,6 +59,8 @@ function normalizeCourse(data: CourseInput) {
     title: data.title.trim(),
     description: data.description.trim(),
     image: data.image?.trim() || '',
+    imageFileId: data.imageFileId || '',
+    imageFilePath: data.imageFilePath || '',
     badge: data.badge?.trim() || '',
     tags: data.tags.map(tag => tag.trim()).filter(Boolean),
     link: data.link?.trim() || '',
@@ -128,6 +131,12 @@ export async function updateCourse(id: string, data: CourseInput) {
     updatedAt: FieldValue.serverTimestamp()
   })
 
+  const oldData = doc.data()
+
+  if (oldData?.imageFileId && oldData.imageFileId !== data.imageFileId) {
+    await deleteImageKitFile(oldData.imageFileId, 'cursos')
+  }
+
   revalidatePath('/admin/dashboard/cursos')
   revalidatePath('/')
 
@@ -150,6 +159,12 @@ export async function deleteCourse(id: string) {
   }
 
   await docRef.delete()
+
+  const oldData = doc.data()
+
+  if (oldData?.imageFileId) {
+    await deleteImageKitFile(oldData.imageFileId, 'cursos')
+  }
 
   revalidatePath('/admin/dashboard/cursos')
   revalidatePath('/')

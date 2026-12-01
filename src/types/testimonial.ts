@@ -5,6 +5,8 @@ export interface Testimonial {
   text: string
   linkedin?: string
   image?: string
+  imageFileId?: string
+  imageFilePath?: string
   order: number
   active: boolean
   createdAt?: string

@@ -18,6 +18,8 @@ const emptyForm: PublicationInput = {
   category: '',
   institution: '',
   image: '',
+  imageFileId: '',
+  imageFilePath: '',
   alt: '',
   link: '',
   order: 0,

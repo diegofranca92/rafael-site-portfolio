@@ -3,6 +3,8 @@ export interface Course {
   title: string
   description: string
   image: string
+  imageFileId?: string
+  imageFilePath?: string
   badge: string
   tags: string[]
   link?: string

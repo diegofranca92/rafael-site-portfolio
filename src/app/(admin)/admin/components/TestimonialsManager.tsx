@@ -17,6 +17,8 @@ const emptyForm: TestimonialInput = {
   role: '',
   text: '',
   image: '',
+  imageFileId: '',
+  imageFilePath: '',
   linkedin: '',
   order: 0,
   active: true

@@ -7,6 +7,7 @@ import type { Publication, PublicationInput } from '@/src/types/publication'
 import { FieldValue, Timestamp } from 'firebase-admin/firestore'
 
 import { revalidatePath } from 'next/cache'
+import { deleteImageKitFile } from '../imagekit/delete'
 
 const COLLECTION = 'publicacoes'
 const ADMIN_PATH = '/admin/dashboard/publicacoes'
@@ -57,6 +58,8 @@ function normalizePublication(data: PublicationInput) {
     category: data.category.trim(),
     institution: data.institution.trim(),
     image: data.image.trim(),
+    imageFileId: data.imageFileId || '',
+    imageFilePath: data.imageFilePath || '',
     alt: data.alt.trim(),
     link: data.link?.trim() || '',
     order: Number(data.order),
@@ -126,6 +129,12 @@ export async function updatePublication(id: string, data: PublicationInput) {
     updatedAt: FieldValue.serverTimestamp()
   })
 
+  const oldData = doc.data()
+
+  if (oldData?.imageFileId && oldData.imageFileId !== data.imageFileId) {
+    await deleteImageKitFile(oldData.imageFileId, 'publicacoes')
+  }
+
   revalidatePath(ADMIN_PATH)
   revalidatePath('/')
 
@@ -144,6 +153,12 @@ export async function deletePublication(id: string) {
   if (!doc.exists) throw new Error('Publicação não encontrada.')
 
   await docRef.delete()
+
+  const oldData = doc.data()
+
+  if (oldData?.imageFileId) {
+    await deleteImageKitFile(oldData.imageFileId, 'publicacoes')
+  }
 
   revalidatePath(ADMIN_PATH)
   revalidatePath('/')

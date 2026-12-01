@@ -7,6 +7,7 @@ import type { Testimonial, TestimonialInput } from '@/src/types/testimonial'
 import { FieldValue, Timestamp } from 'firebase-admin/firestore'
 
 import { revalidatePath } from 'next/cache'
+import { deleteImageKitFile } from '../imagekit/delete'
 
 const COLLECTION = 'depoimentos'
 
@@ -59,6 +60,8 @@ function normalizeTestimonial(data: TestimonialInput) {
     role: data.role.trim(),
     text: data.text.trim(),
     image: data.image?.trim() || '',
+    imageFileId: data.imageFileId || '',
+    imageFilePath: data.imageFilePath || '',
     linkedin: data.linkedin?.trim() || '',
     order: Number(data.order),
     active: Boolean(data.active)
@@ -127,6 +130,12 @@ export async function updateTestimonial(id: string, data: TestimonialInput) {
     updatedAt: FieldValue.serverTimestamp()
   })
 
+  const oldData = doc.data()
+
+  if (oldData?.imageFileId && oldData.imageFileId !== data.imageFileId) {
+    await deleteImageKitFile(oldData.imageFileId, 'depoimentos')
+  }
+
   revalidatePath('/admin/dashboard/depoimentos')
   revalidatePath('/')
 
@@ -149,6 +158,12 @@ export async function deleteTestimonial(id: string) {
   }
 
   await docRef.delete()
+
+  const oldData = doc.data()
+
+  if (oldData?.imageFileId) {
+    await deleteImageKitFile(oldData.imageFileId, 'depoimentos')
+  }
 
   revalidatePath('/admin/dashboard/depoimentos')
   revalidatePath('/')
