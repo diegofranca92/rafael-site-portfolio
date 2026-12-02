@@ -1,8 +1,6 @@
 import Image from 'next/image'
 
 export function Services() {
-  // TODO: Revisar os textos
-
   const audiences = [
     {
       title: 'PARA SUA ESCOLA',
@@ -68,74 +66,104 @@ export function Services() {
   ]
 
   return (
-    <div className='p-8 rounded-3xl'>
-      <div className='flex gap-4 items-center'>
-        <Image
-          src='/assets/grafismos/Grafismo7.png'
-          alt='Grafismo'
-          width={80}
-          height={80}
-          className='rounded-2xl'
-        />
+    <section className='w-full py-8 md:py-12'>
+      <div className='max-w-4xl mx-auto mb-10 md:mb-14 flex flex-col sm:flex-row items-center sm:items-start gap-5'>
+        <div className='shrink-0'>
+          <Image
+            src='/assets/grafismos/Grafismo7.png'
+            alt=''
+            width={76}
+            height={76}
+            className='w-16 h-16 md:w-20 md:h-20 object-contain'
+          />
+        </div>
 
-        <h2 className='text-3xl font-bold'>
-          SERVIÇOS PARA
-          <br />
-          <span className='text-blue-700'>DIFERENTES PÚBLICOS</span>
-        </h2>
+        <div className='text-center sm:text-left'>
+          <span className='text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold text-[#f5c26f]'>
+            Como posso contribuir
+          </span>
+
+          <h2 className='text-2xl sm:text-3xl md:text-4xl font-bold leading-tight mt-2'>
+            SERVIÇOS PARA
+            <br />
+            <span className='text-[#f5c26f]'>DIFERENTES PÚBLICOS</span>
+          </h2>
+
+          <p className='text-sm sm:text-base text-gray-400 mt-3 max-w-2xl leading-relaxed'>
+            Soluções construídas de acordo com os desafios de escolas, empresas
+            e redes públicas de ensino.
+          </p>
+        </div>
       </div>
 
-      <div className='mt-8 flex flex-col gap-4'>
+      <div className='max-w-5xl mx-auto flex flex-col gap-4'>
         {audiences.map((audience, index) => (
           <div
             key={audience.title}
-            className='collapse collapse-arrow border border-amber-200'>
+            className='collapse collapse-arrow rounded-2xl border border-white/10 bg-[#2d2d2d] transition-colors duration-300 hover:border-[#f5c26f]/40'>
             <input
               type='radio'
               name='services-accordion'
               defaultChecked={index === 0}
+              aria-label={audience.title}
             />
 
-            <div className='collapse-title'>
-              <div className='flex items-center gap-4'>
-                <Image
-                  src={audience.graphic}
-                  alt='Grafismo'
-                  width={60}
-                  height={60}
-                  className='rounded-xl'
-                />
+            <div className='collapse-title min-h-0 py-5 pr-12'>
+              <div className='flex items-center gap-4 sm:gap-5'>
+                <div className='w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-xl bg-white/5 flex items-center justify-center p-2'>
+                  <Image
+                    src={audience.graphic}
+                    alt=''
+                    width={60}
+                    height={60}
+                    className='w-full h-full object-contain'
+                  />
+                </div>
 
-                <div>
-                  <h3 className='font-bold text-xl uppercase'>
+                <div className='min-w-0'>
+                  <h3 className='font-bold text-sm sm:text-base md:text-lg uppercase leading-snug text-gray-100'>
                     {audience.title}
                   </h3>
 
-                  <p className='text-sm mt-1'>{audience.subtitle}</p>
+                  <p className='text-xs sm:text-sm text-gray-400 mt-1 leading-relaxed'>
+                    {audience.subtitle}
+                  </p>
                 </div>
               </div>
             </div>
 
             <div className='collapse-content'>
-              <div className='flex flex-col md:flex-row flex-wrap gap-4 pt-4'>
-                {audience.services.map(service => (
-                  <div
-                    key={service.title}
-                    className='flex-1 min-w-0 rounded-lg bg-amber-50 p-6 border border-amber-200'>
-                    <h4 className='font-bold uppercase text-blue-700'>
-                      {service.title}
-                    </h4>
+              <div className='pt-2 pb-3'>
+                <div className='h-px bg-white/10 mb-5' />
 
-                    <p className='mt-3 text-black leading-7'>
-                      {service.description}
-                    </p>
-                  </div>
-                ))}
+                <div className='flex flex-col md:flex-row flex-wrap gap-3'>
+                  {audience.services.map((service, serviceIndex) => (
+                    <article
+                      key={service.title}
+                      className='flex-1 min-w-0 md:basis-[calc(50%-0.5rem)] rounded-xl bg-[#252525] p-4 sm:p-5'>
+                      <div className='flex items-start gap-3'>
+                        <span className='text-xs font-bold text-[#f5c26f] mt-1 tabular-nums'>
+                          {String(serviceIndex + 1).padStart(2, '0')}
+                        </span>
+
+                        <div className='min-w-0'>
+                          <h4 className='font-bold text-sm sm:text-base text-[#f5c26f] leading-snug'>
+                            {service.title}
+                          </h4>
+
+                          <p className='mt-3 text-sm text-gray-300 leading-relaxed'>
+                            {service.description}
+                          </p>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
         ))}
       </div>
-    </div>
+    </section>
   )
 }
