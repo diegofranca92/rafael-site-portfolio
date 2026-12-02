@@ -197,7 +197,7 @@ export function ImageUploader({
                   Enviando imagem...
                 </>
               ) : (
-                'Enviar imagem para o ImageKit'
+                'Fazer upload da imagem'
               )}
             </button>
           </div>
@@ -232,7 +232,7 @@ export function ImageUploader({
         {value && (
           <button
             type='button'
-            className='btn btn-ghost btn-sm w-fit'
+            className='btn btn-sm w-fit'
             onClick={() => {
               onChange('')
               setSelectedFile(null)

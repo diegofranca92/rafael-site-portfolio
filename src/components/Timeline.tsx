@@ -3,7 +3,6 @@
 import { useRef } from 'react'
 
 export function Timeline() {
-  // Referência para controlar a abertura/fechamento do modal do DaisyUI
   const modalRef = useRef<HTMLDialogElement>(null)
 
   const rawEntries = [
@@ -54,159 +53,145 @@ export function Timeline() {
     }
   ]
 
-  // Inverte o array para que os registros mais atuais fiquem no topo
   const entries = [...rawEntries].reverse()
-
-  // Apenas os 5 primeiros aparecem diretamente na timeline
   const visibleEntries = entries.slice(0, 5)
-
-  // Usado apenas para verificar se o botão "Mostrar Mais" deve aparecer
   const hiddenEntries = entries.slice(5)
 
   return (
-    <div className='w-full flex flex-col items-center'>
-      {/* Timeline principal - Exibe apenas os 5 registros mais recentes */}
-      <ul className='timeline timeline-vertical timeline-snap-icon max-md:timeline-compact mt-8 w-full'>
-        {visibleEntries.map((entry, index) => {
-          const isEven = index % 2 === 0
+    <div className='w-full flex flex-col items-start'>
+      <div className='w-full mt-6'>
+        {visibleEntries.map((entry, index) => (
+          <article
+            key={`${entry.year}-${entry.title}`}
+            className='relative pl-8 sm:pl-10 pb-7 last:pb-0'>
+            {index !== visibleEntries.length - 1 && (
+              <span
+                aria-hidden='true'
+                className='absolute left-[7px] top-5 bottom-0 w-px bg-white/15'
+              />
+            )}
 
-          return (
-            <li
-              key={`${entry.year} -${entry.title} `}
-              className='text-blue-700'>
-              {index > 0 && <hr className='bg-black' />}
+            <span
+              aria-hidden='true'
+              className='absolute left-0 top-1.5 w-4 h-4 rounded-full bg-[#252525] border-[3px] border-[#f5c26f] ring-4 ring-[#f5c26f]/10'
+            />
 
-              <div className='timeline-middle'>
-                <svg
-                  xmlns='http://www.w3.org/2000/svg'
-                  viewBox='0 0 20 20'
-                  fill='currentColor'
-                  className='h-5 w-5'>
-                  <path
-                    fillRule='evenodd'
-                    d='M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z'
-                    clipRule='evenodd'
-                  />
-                </svg>
+            <div className='rounded-xl bg-[#2d2d2d] p-4 sm:p-5 transition-colors duration-300 hover:bg-[#333333]'>
+              <div className='flex flex-wrap items-center gap-x-3 gap-y-2 mb-2'>
+                <span className='text-sm font-bold text-[#f5c26f] tabular-nums'>
+                  {entry.year}
+                </span>
+
+                <span className='w-1 h-1 rounded-full bg-gray-500' />
+
+                <h4 className='text-xs sm:text-sm font-bold uppercase tracking-wide text-gray-100 leading-snug'>
+                  {entry.title}
+                </h4>
               </div>
 
-              {isEven && (
-                <div className='timeline-start timeline-box bg-amber-50 p-6'>
-                  <h3 className='font-bold text-lg'>
-                    <div className='badge badge-dash'>{entry.year}</div> -{' '}
-                    <span className='uppercase text-sm'>{entry.title}</span>
-                  </h3>
+              <p className='text-xs sm:text-sm text-gray-400 leading-relaxed'>
+                {entry.text}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
 
-                  <p className='mt-2 text-sm leading-7 text-black'>
-                    {entry.text}
-                  </p>
-                </div>
-              )}
-
-              {!isEven && (
-                <div className='timeline-end timeline-box bg-amber-50 p-6'>
-                  <h3 className='font-bold text-lg'>
-                    <div className='badge badge-dash'>{entry.year}</div> -{' '}
-                    <span className='uppercase text-sm'>{entry.title}</span>
-                  </h3>
-
-                  <p className='mt-2 text-sm leading-7 text-black'>
-                    {entry.text}
-                  </p>
-                </div>
-              )}
-
-              {index < visibleEntries.length - 1 && <hr className='bg-black' />}
-            </li>
-          )
-        })}
-      </ul>
-
-      {/* Botão para abrir o histórico completo */}
       {hiddenEntries.length > 0 && (
         <button
-          className='group relative overflow-hidden px-6 py-4 border-2 border-amber-500 rounded-full text-sm font-medium text-amber-500 hover:text-white hover:border-amber-600 hover:-translate-y-1 hover:shadow-lg hover:shadow-amber-500/40 active:translate-y-0 active:scale-95 transition-all duration-300 ease-out mt-8 cursor-pointer inline-flex items-center justify-center gap-2'
-          onClick={() => modalRef.current?.showModal()}>
-          {/* Fundo animado deslizante */}
-          <span className='absolute inset-0 w-0 bg-amber-600 transition-all duration-300 ease-out group-hover:w-full'></span>
-
-          {/* Texto */}
-          <span className='relative z-10'>Mostrar Mais</span>
-
-          {/* Ícone SVG de "+" com rotação no hover */}
+          type='button'
+          onClick={() => modalRef.current?.showModal()}
+          className='mt-7 inline-flex items-center gap-3 rounded-full border border-[#f5c26f]/70 px-5 py-3 text-sm font-semibold text-[#f5c26f] transition-all duration-300 hover:bg-[#f5c26f] hover:text-[#252525] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5c26f]'>
+          Ver trajetória completa
           <svg
-            xmlns='http://w3.org'
+            xmlns='http://www.w3.org/2000/svg'
             viewBox='0 0 24 24'
             fill='none'
             stroke='currentColor'
-            strokeWidth='2.5'
+            strokeWidth='2'
             strokeLinecap='round'
             strokeLinejoin='round'
-            className='relative z-10 w-4 h-4 transition-transform duration-300 ease-out group-hover:rotate-90'>
-            <line x1='12' y1='5' x2='12' y2='19' />
-            <line x1='5' y1='12' x2='19' y2='12' />
+            className='w-4 h-4'
+            aria-hidden='true'>
+            <path d='M12 5v14M5 12h14' />
           </svg>
         </button>
       )}
 
-      {/* Modal com TODOS os registros */}
       <dialog ref={modalRef} className='modal modal-bottom sm:modal-middle'>
-        <div className='modal-box bg-[#252525] max-w-5xl'>
-          <h3 className='font-bold text-2xl mb-6 border-b pb-2'>
-            Histórico Completo
-          </h3>
+        <div className='modal-box w-11/12 max-w-3xl max-h-[85vh] bg-[#252525] text-gray-100 p-5 sm:p-8'>
+          <div className='flex items-start justify-between gap-4 border-b border-white/10 pb-5'>
+            <div>
+              <span className='text-xs uppercase tracking-[0.2em] text-[#f5c26f] font-semibold'>
+                Trajetória profissional
+              </span>
 
-          {/* Scroll interno do modal */}
-          <div className='max-h-[60vh] overflow-y-auto pr-2'>
-            <ul className='timeline timeline-vertical timeline-compact w-full'>
+              <h3 className='text-xl sm:text-2xl font-bold mt-2'>
+                Histórico completo
+              </h3>
+            </div>
+
+            <form method='dialog'>
+              <button
+                type='submit'
+                aria-label='Fechar histórico'
+                className='btn btn-circle btn-sm btn-ghost text-gray-300'>
+                ✕
+              </button>
+            </form>
+          </div>
+
+          <div className='max-h-[60vh] overflow-y-auto pr-1 sm:pr-3 mt-6'>
+            <div className='relative'>
               {entries.map((entry, index) => (
-                <li
-                  key={`modal - ${entry.year} -${entry.title} `}
-                  className='text-blue-700'>
-                  {index > 0 && <hr className='bg-gray-300' />}
+                <article
+                  key={`modal-${entry.year}-${entry.title}`}
+                  className='relative pl-7 sm:pl-9 pb-6 last:pb-0'>
+                  {index !== entries.length - 1 && (
+                    <span
+                      aria-hidden='true'
+                      className='absolute left-[6px] top-4 bottom-0 w-px bg-white/15'
+                    />
+                  )}
 
-                  <div className='timeline-middle'>
-                    <svg
-                      xmlns='http://www.w3.org/2000/svg'
-                      viewBox='0 0 20 20'
-                      fill='currentColor'
-                      className='h-5 w-5'>
-                      <path
-                        fillRule='evenodd'
-                        d='M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l-2.5 2.5a.75.75 0 001.137-.089l4-5.5z'
-                        clipRule='evenodd'
-                      />
-                    </svg>
-                  </div>
+                  <span
+                    aria-hidden='true'
+                    className='absolute left-0 top-1 w-3.5 h-3.5 rounded-full bg-[#252525] border-2 border-[#f5c26f]'
+                  />
 
-                  <div className='timeline-end timeline-box bg-amber-50 p-4 mb-4 w-full'>
-                    <h4 className='font-bold text-base'>
-                      <div className='badge badge-dash mr-2'>{entry.year}</div>{' '}
-                      - <span className='uppercase text-sm'>{entry.title}</span>
-                    </h4>
+                  <div className='rounded-xl bg-[#303030] p-4'>
+                    <div className='flex flex-wrap items-center gap-2 mb-2'>
+                      <span className='text-sm font-bold text-[#f5c26f]'>
+                        {entry.year}
+                      </span>
 
-                    <p className='mt-2 text-xs leading-6 text-black'>
+                      <span className='text-gray-500'>/</span>
+
+                      <h4 className='text-xs sm:text-sm font-bold uppercase text-gray-100'>
+                        {entry.title}
+                      </h4>
+                    </div>
+
+                    <p className='text-xs sm:text-sm text-gray-400 leading-relaxed'>
                       {entry.text}
                     </p>
                   </div>
-
-                  {index < entries.length - 1 && <hr className='bg-gray-300' />}
-                </li>
+                </article>
               ))}
-            </ul>
+            </div>
           </div>
 
-          {/* Botão de fechar */}
-          <div className='modal-action'>
+          <div className='modal-action mt-6'>
             <form method='dialog'>
-              <button className='btn'>Fechar</button>
+              <button className='btn btn-sm sm:btn-md bg-[#f5c26f] border-[#f5c26f] text-[#252525] hover:bg-[#e5ad50]'>
+                Fechar
+              </button>
             </form>
           </div>
         </div>
 
-        {/* Fecha clicando no fundo do modal */}
         <form method='dialog' className='modal-backdrop'>
-          <button>close</button>
+          <button aria-label='Fechar modal'>Fechar</button>
         </form>
       </dialog>
     </div>

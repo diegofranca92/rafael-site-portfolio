@@ -29,6 +29,17 @@ type Props = {
   initialTestimonials: Testimonial[]
 }
 
+const inputClassName =
+  'w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100'
+
+const labelClassName = 'text-sm font-semibold text-gray-700'
+
+const primaryButtonClassName =
+  'inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50'
+
+const secondaryButtonClassName =
+  'inline-flex min-h-9 items-center justify-center rounded-xl border border-gray-300 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50'
+
 export function TestimonialsManager({ initialTestimonials }: Props) {
   const router = useRouter()
 
@@ -200,12 +211,14 @@ export function TestimonialsManager({ initialTestimonials }: Props) {
   ).length
 
   return (
-    <section className='w-full flex flex-col gap-6'>
-      <header className='flex flex-col md:flex-row md:items-center md:justify-between gap-4'>
+    <section className='flex w-full min-w-0 flex-col gap-6 text-gray-900'>
+      <header className='flex flex-col gap-4 md:flex-row md:items-center md:justify-between'>
         <div>
-          <h1 className='text-2xl md:text-3xl font-bold'>Depoimentos</h1>
+          <h1 className='text-2xl font-bold text-gray-900 md:text-3xl'>
+            Depoimentos
+          </h1>
 
-          <p className='text-base-content/60 mt-2'>
+          <p className='mt-2 text-sm text-gray-500'>
             Gerencie os depoimentos e recomendações profissionais.
           </p>
         </div>
@@ -213,37 +226,47 @@ export function TestimonialsManager({ initialTestimonials }: Props) {
         <button
           type='button'
           onClick={openCreateForm}
-          className='btn btn-primary'
+          className={primaryButtonClassName}
           disabled={isPending}>
           + Novo depoimento
         </button>
       </header>
 
       {error && (
-        <div role='alert' className='alert alert-error'>
+        <div
+          role='alert'
+          className='rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700'>
           <span>{error}</span>
         </div>
       )}
 
       {success && (
-        <div role='status' className='alert alert-success'>
+        <div
+          role='status'
+          className='rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700'>
           <span>{success}</span>
         </div>
       )}
 
       {formOpen && (
-        <div className='card bg-base-100 border border-base-300 shadow-sm'>
-          <div className='card-body'>
-            <h2 className='card-title'>
-              {editingId ? 'Editar depoimento' : 'Novo depoimento'}
-            </h2>
+        <div className='overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm'>
+          <div className='flex flex-col gap-5 p-5 sm:p-6'>
+            <div className='border-b border-gray-100 pb-4'>
+              <h2 className='text-lg font-bold text-gray-900'>
+                {editingId ? 'Editar depoimento' : 'Novo depoimento'}
+              </h2>
+
+              <p className='mt-1 text-sm text-gray-500'>
+                Preencha os dados da pessoa e o conteúdo do depoimento.
+              </p>
+            </div>
 
             <form onSubmit={handleSubmit} className='flex flex-col gap-5'>
-              <div className='flex flex-col md:flex-row gap-4'>
-                <div className='flex-1 flex flex-col gap-2'>
-                  <label className='label font-semibold'>Nome</label>
+              <div className='flex flex-col gap-4 md:flex-row'>
+                <div className='flex flex-1 flex-col gap-2'>
+                  <label className={labelClassName}>Nome</label>
                   <input
-                    className='input input-bordered w-full'
+                    className={inputClassName}
                     value={form.name}
                     onChange={e => handleChange('name', e.target.value)}
                     placeholder='Nome da pessoa'
@@ -251,10 +274,10 @@ export function TestimonialsManager({ initialTestimonials }: Props) {
                   />
                 </div>
 
-                <div className='flex-1 flex flex-col gap-2'>
-                  <label className='label font-semibold'>Cargo / função</label>
+                <div className='flex flex-1 flex-col gap-2'>
+                  <label className={labelClassName}>Cargo / função</label>
                   <input
-                    className='input input-bordered w-full'
+                    className={inputClassName}
                     value={form.role}
                     onChange={e => handleChange('role', e.target.value)}
                     placeholder='Ex.: Diretora de Pessoas e Cultura'
@@ -264,11 +287,9 @@ export function TestimonialsManager({ initialTestimonials }: Props) {
               </div>
 
               <div className='flex flex-col gap-2'>
-                <label className='label font-semibold'>
-                  Texto do depoimento
-                </label>
+                <label className={labelClassName}>Texto do depoimento</label>
                 <textarea
-                  className='textarea textarea-bordered w-full min-h-48'
+                  className={`${inputClassName} min-h-48 resize-y`}
                   value={form.text}
                   onChange={e => handleChange('text', e.target.value)}
                   placeholder='Digite o depoimento completo'
@@ -276,8 +297,8 @@ export function TestimonialsManager({ initialTestimonials }: Props) {
                 />
               </div>
 
-              <div className='flex flex-col md:flex-row gap-4'>
-                <div className='flex-1 flex flex-col gap-2'>
+              <div className='flex flex-col gap-5 md:flex-row'>
+                <div className='flex flex-1 flex-col gap-2'>
                   <ImageUploader
                     label='Foto do depoente (opcional)'
                     folder='depoimentos'
@@ -287,13 +308,11 @@ export function TestimonialsManager({ initialTestimonials }: Props) {
                   />
                 </div>
 
-                <div className='flex-1 flex flex-col gap-2'>
-                  <label className='label font-semibold'>
-                    LinkedIn (opcional)
-                  </label>
+                <div className='flex flex-1 flex-col gap-2'>
+                  <label className={labelClassName}>LinkedIn (opcional)</label>
                   <input
                     type='url'
-                    className='input input-bordered w-full'
+                    className={inputClassName}
                     value={form.linkedin || ''}
                     onChange={e => handleChange('linkedin', e.target.value)}
                     placeholder='https://www.linkedin.com/in/...'
@@ -301,34 +320,36 @@ export function TestimonialsManager({ initialTestimonials }: Props) {
                 </div>
               </div>
 
-              <div className='flex flex-col sm:flex-row sm:items-center gap-4'>
-                <div className='flex flex-col gap-2 w-full sm:w-40'>
-                  <label className='label font-semibold'>Ordem</label>
+              <div className='flex flex-col gap-4 sm:flex-row sm:items-end'>
+                <div className='flex w-full flex-col gap-2 sm:w-40'>
+                  <label className={labelClassName}>Ordem</label>
                   <input
                     type='number'
                     min={0}
-                    className='input input-bordered w-full'
+                    className={inputClassName}
                     value={form.order}
                     onChange={e => handleChange('order', e.target.value)}
                     required
                   />
                 </div>
 
-                <label className='label cursor-pointer justify-start gap-3 sm:mt-7'>
+                <label className='flex cursor-pointer items-center gap-3 pb-2'>
                   <input
                     type='checkbox'
-                    className='toggle toggle-primary'
+                    className='h-4 w-4 rounded border-gray-300 accent-blue-700'
                     checked={form.active}
                     onChange={e => handleChange('active', e.target.checked)}
                   />
-                  <span className='label-text font-medium'>Exibir no site</span>
+                  <span className='text-sm font-medium text-gray-700'>
+                    Exibir no site
+                  </span>
                 </label>
               </div>
 
-              <div className='flex flex-col-reverse sm:flex-row justify-end gap-3 mt-3'>
+              <div className='mt-3 flex flex-col-reverse justify-end gap-3 border-t border-gray-100 pt-5 sm:flex-row'>
                 <button
                   type='button'
-                  className='btn btn-ghost'
+                  className={secondaryButtonClassName}
                   onClick={resetForm}
                   disabled={isPending}>
                   Cancelar
@@ -336,11 +357,11 @@ export function TestimonialsManager({ initialTestimonials }: Props) {
 
                 <button
                   type='submit'
-                  className='btn btn-primary'
+                  className={primaryButtonClassName}
                   disabled={isPending}>
                   {isPending ? (
                     <>
-                      <span className='loading loading-spinner loading-sm' />
+                      <span className='h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white' />
                       Salvando...
                     </>
                   ) : editingId ? (
@@ -355,83 +376,91 @@ export function TestimonialsManager({ initialTestimonials }: Props) {
         </div>
       )}
 
-      <div className='w-full overflow-x-auto rounded-xl border border-base-300 bg-base-100'>
+      <div className='w-full overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm'>
         {testimonials.length === 0 ? (
-          <div className='flex flex-col items-center text-center gap-3 py-16 px-6'>
+          <div className='flex flex-col items-center gap-3 px-6 py-16 text-center'>
             <span className='text-4xl'>💬</span>
-            <h3 className='font-bold text-lg'>Nenhum depoimento cadastrado</h3>
-            <p className='text-base-content/60'>
+            <h3 className='text-lg font-bold text-gray-900'>
+              Nenhum depoimento cadastrado
+            </h3>
+            <p className='text-sm text-gray-500'>
               Adicione sua primeira recomendação profissional.
             </p>
             <button
               type='button'
-              className='btn btn-primary btn-sm'
+              className={`${primaryButtonClassName} min-h-9 px-3 py-1.5 text-xs`}
               onClick={openCreateForm}>
               Criar depoimento
             </button>
           </div>
         ) : (
-          <table className='table'>
-            <thead>
-              <tr>
-                <th>Pessoa</th>
-                <th>Depoimento</th>
-                <th>Status</th>
-                <th>Ordem</th>
-                <th className='text-right'>Ações</th>
+          <table className='w-full min-w-[850px] border-collapse text-left text-sm'>
+            <thead className='bg-gray-50'>
+              <tr className='text-xs uppercase tracking-wide text-gray-500'>
+                <th className='px-4 py-3 font-semibold'>Pessoa</th>
+                <th className='px-4 py-3 font-semibold'>Depoimento</th>
+                <th className='px-4 py-3 font-semibold'>Status</th>
+                <th className='px-4 py-3 font-semibold'>Ordem</th>
+                <th className='px-4 py-3 text-right font-semibold'>Ações</th>
               </tr>
             </thead>
 
-            <tbody>
+            <tbody className='divide-y divide-gray-100'>
               {testimonials.map(testimonial => (
-                <tr key={testimonial.id}>
-                  <td>
-                    <div className='flex items-center gap-3 min-w-56'>
+                <tr
+                  key={testimonial.id}
+                  className='transition hover:bg-gray-50'>
+                  <td className='px-4 py-4'>
+                    <div className='flex min-w-56 items-center gap-3'>
                       {testimonial.image ? (
                         <img
                           src={testimonial.image}
                           alt=''
-                          className='w-12 h-12 rounded-full object-cover'
+                          className='h-12 w-12 shrink-0 rounded-full object-cover'
                         />
                       ) : (
-                        <div className='w-12 h-12 rounded-full bg-base-200 flex items-center justify-center text-xl'>
+                        <div className='flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gray-100 text-xl'>
                           👤
                         </div>
                       )}
 
-                      <div className='flex flex-col gap-1'>
-                        <span className='font-semibold'>
+                      <div className='flex min-w-0 flex-col gap-1'>
+                        <span className='font-semibold text-gray-900'>
                           {testimonial.name}
                         </span>
-                        <span className='text-xs opacity-60'>
+                        <span className='text-xs text-gray-500'>
                           {testimonial.role}
                         </span>
                       </div>
                     </div>
                   </td>
 
-                  <td>
-                    <p className='max-w-xs text-sm line-clamp-3'>
+                  <td className='px-4 py-4'>
+                    <p className='line-clamp-3 max-w-xs text-sm text-gray-600'>
                       {testimonial.text}
                     </p>
                   </td>
 
-                  <td>
+                  <td className='px-4 py-4'>
                     <span
-                      className={`badge ${
-                        testimonial.active ? 'badge-success' : 'badge-ghost'
+                      className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${
+                        testimonial.active
+                          ? 'border border-green-200 bg-green-50 text-green-700'
+                          : 'border border-gray-200 bg-gray-100 text-gray-600'
                       }`}>
                       {testimonial.active ? 'Ativo' : 'Inativo'}
                     </span>
                   </td>
 
-                  <td>{testimonial.order}</td>
+                  <td className='px-4 py-4 text-gray-600'>
+                    {testimonial.order}
+                  </td>
 
-                  <td>
+                  <td className='px-4 py-4'>
                     <div className='flex justify-end gap-2'>
                       <button
                         type='button'
-                        className='btn btn-sm btn-ghost'
+                        className={secondaryButtonClassName}
                         onClick={() => openEditForm(testimonial)}
                         disabled={isPending}>
                         Editar
@@ -439,8 +468,10 @@ export function TestimonialsManager({ initialTestimonials }: Props) {
 
                       <button
                         type='button'
-                        className={`btn btn-sm ${
-                          testimonial.active ? 'btn-warning' : 'btn-success'
+                        className={`inline-flex min-h-9 items-center justify-center rounded-xl border px-3 py-1.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                          testimonial.active
+                            ? 'border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100'
+                            : 'border-green-200 bg-green-50 text-green-700 hover:bg-green-100'
                         }`}
                         onClick={() => handleToggleStatus(testimonial)}
                         disabled={isPending}>
@@ -449,7 +480,7 @@ export function TestimonialsManager({ initialTestimonials }: Props) {
 
                       <button
                         type='button'
-                        className='btn btn-sm btn-error btn-outline'
+                        className='inline-flex min-h-9 items-center justify-center rounded-xl border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50'
                         onClick={() => handleDelete(testimonial)}
                         disabled={isPending}>
                         Excluir
@@ -463,7 +494,7 @@ export function TestimonialsManager({ initialTestimonials }: Props) {
         )}
       </div>
 
-      <div className='flex flex-wrap gap-4 text-sm text-base-content/60'>
+      <div className='flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-500'>
         <span>Total: {testimonials.length}</span>
         <span>Ativos: {activeCount}</span>
         <span>Inativos: {testimonials.length - activeCount}</span>

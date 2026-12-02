@@ -1,23 +1,23 @@
-import { auth, signOut } from '@/src/auth'
+import { auth } from '@/src/auth'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 
 const sections = [
   {
     title: 'Cursos',
-    description: 'Cadastre e gerencie os cursos disponíveis no site.',
+    description: 'Cadastre, edite e gerencie os cursos disponíveis no site.',
     icon: '📚',
     href: '/admin/dashboard/cursos'
   },
   {
     title: 'Publicações',
-    description: 'Gerencie artigos, imagens e publicações.',
+    description: 'Gerencie artigos, imagens e publicações do portfólio.',
     icon: '📰',
     href: '/admin/dashboard/publicacoes'
   },
   {
     title: 'Depoimentos',
-    description: 'Adicione e organize os depoimentos recebidos.',
+    description: 'Adicione, edite e organize os depoimentos recebidos.',
     icon: '💬',
     href: '/admin/dashboard/depoimentos'
   }
@@ -31,73 +31,86 @@ export default async function DashboardPage() {
   }
 
   return (
-    <main className='min-h-dvh w-full bg-gray-100 px-4 py-10 md:px-8'>
-      <div className='max-w-7xl mx-auto'>
-        <header className='flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10'>
-          <div>
-            <p className='text-sm text-blue-700 font-semibold uppercase tracking-wider'>
-              Painel administrativo
-            </p>
+    <div className='w-full min-w-0 px-4 py-8 sm:px-6 lg:px-8 lg:py-10'>
+      <div className='mx-auto w-full max-w-7xl'>
+        {/* Cabeçalho */}
+        <header className='mb-10'>
+          <p className='text-sm font-semibold uppercase tracking-wider text-blue-700'>
+            Painel administrativo
+          </p>
 
-            <h1 className='text-3xl md:text-4xl font-bold text-gray-900 mt-2'>
-              Olá, {session.user.name || 'Administrador'}!
-            </h1>
+          <h1 className='mt-2 text-2xl font-bold text-gray-900 sm:text-3xl lg:text-4xl'>
+            Olá, {session.user.name || 'Administrador'}!
+          </h1>
 
-            <p className='text-gray-500 mt-2'>
-              Gerencie os conteúdos do site Rafael Silva.
+          <p className='mt-2 text-sm text-gray-500 sm:text-base'>
+            Gerencie os conteúdos do site Rafael Silva.
+          </p>
+        </header>
+
+        {/* Gerenciamento */}
+        <section>
+          <div className='mb-5'>
+            <h2 className='text-xl font-bold text-gray-800'>
+              Gerenciamento de conteúdo
+            </h2>
+
+            <p className='mt-1 text-sm text-gray-500'>
+              Selecione uma área para administrar.
             </p>
           </div>
 
-          <form
-            action={async () => {
-              'use server'
-              await signOut({ redirectTo: '/admin' })
-            }}>
-            <button
-              type='submit'
-              className='btn btn-outline border-gray-400 text-gray-700'>
-              Sair do painel
-            </button>
-          </form>
-        </header>
-
-        <section className='flex flex-col gap-4'>
-          <h2 className='text-xl font-bold text-gray-800'>
-            Gerenciamento de conteúdo
-          </h2>
-
-          <div className='flex flex-col md:flex-row flex-wrap gap-5'>
+          <div className='flex flex-col gap-4 md:flex-row md:flex-wrap'>
             {sections.map(section => (
               <Link
-                key={section.title}
+                key={section.href}
                 href={section.href}
-                className='flex-1 min-w-0 md:min-w-[250px] bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hover:border-blue-500 hover:shadow-md transition-all'>
-                <span className='text-4xl'>{section.icon}</span>
+                className='group flex min-w-0 flex-1 flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-500 hover:shadow-lg md:min-w-[250px]'>
+                <span className='text-4xl' aria-hidden='true'>
+                  {section.icon}
+                </span>
 
-                <h3 className='text-xl font-bold text-gray-900 mt-5'>
+                <h3 className='mt-5 text-xl font-bold text-gray-900 transition-colors group-hover:text-blue-700'>
                   {section.title}
                 </h3>
 
-                <p className='text-gray-500 mt-2'>{section.description}</p>
+                <p className='mt-2 flex-1 text-sm leading-relaxed text-gray-500'>
+                  {section.description}
+                </p>
 
-                <span className='inline-block text-blue-700 font-semibold mt-6'>
-                  Gerenciar →
+                <span className='mt-6 inline-flex items-center gap-2 font-semibold text-blue-700'>
+                  Gerenciar
+                  <span className='transition-transform group-hover:translate-x-1'>
+                    →
+                  </span>
                 </span>
               </Link>
             ))}
           </div>
         </section>
 
-        <section className='mt-12 rounded-2xl bg-white border border-gray-200 p-6'>
-          <h2 className='text-xl font-bold text-gray-900'>Próximos passos</h2>
+        {/* Informações */}
+        <section className='mt-10 rounded-2xl border border-gray-200 bg-white p-5 sm:p-6'>
+          <div className='flex items-start gap-4'>
+            <div className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-xl'>
+              <span aria-hidden='true'>⚙️</span>
+            </div>
 
-          <p className='text-gray-600 mt-2'>
-            O acesso administrativo já está configurado. O próximo passo é
-            conectar os formulários de cursos, publicações e depoimentos a um
-            banco de dados para salvar e atualizar os conteúdos do site.
-          </p>
+            <div>
+              <h2 className='text-lg font-bold text-gray-900'>
+                Área administrativa
+              </h2>
+
+              <p className='mt-2 text-sm leading-relaxed text-gray-600'>
+                Utilize os módulos acima para manter cursos, publicações e
+                depoimentos atualizados. As alterações realizadas nas áreas
+                administrativas são armazenadas no Firestore e utilizadas pelo
+                site público conforme o status de publicação de cada conteúdo.
+              </p>
+            </div>
+          </div>
         </section>
       </div>
-    </main>
+    </div>
   )
 }

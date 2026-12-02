@@ -1,9 +1,9 @@
 import { Bio } from '@/src/components/Bio'
-import PublicationsCarousel from '@/src/components/Carousel'
 import { Contact } from '@/src/components/Contact'
 import { Courses } from '@/src/components/Courses'
 import { Newsletter } from '@/src/components/Newsletter'
 import { PartnersCarousel } from '@/src/components/PartnersCarousel'
+import PublicationsCarousel from '@/src/components/PublicationsCarousel'
 import { Services } from '@/src/components/Services'
 import { Testimonials } from '@/src/components/Testimonials'
 import { Timeline } from '@/src/components/Timeline'
@@ -53,8 +53,8 @@ export default async function Home() {
       </section>
 
       {/* Parceiros */}
-      <section className='w-full px-4 py-8'>
-        <div className='w-full max-w-7xl mx-auto'>
+      <section className='w-full max-w-7xl mx-auto px-4 py-8'>
+        <div className='w-full'>
           <h2 className='text-center text-2xl font-bold mt-8 uppercase'>
             Quem já caminhou comigo
           </h2>
@@ -120,12 +120,11 @@ export default async function Home() {
         <div className='w-full min-w-0'>
           <Newsletter />
         </div>
-
-        {/* Contato */}
-        <div className='w-full min-w-0'>
-          <Contact />
-        </div>
       </main>
+      {/* Contato */}
+      <div className='w-full min-w-0'>
+        <Contact />
+      </div>
     </div>
   )
 }

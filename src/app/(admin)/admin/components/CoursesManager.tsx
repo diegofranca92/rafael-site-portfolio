@@ -30,6 +30,17 @@ type Props = {
   initialCourses: Course[]
 }
 
+const inputClassName =
+  'w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100'
+
+const labelClassName = 'text-sm font-semibold text-gray-700'
+
+const primaryButtonClassName =
+  'inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50'
+
+const secondaryButtonClassName =
+  'inline-flex min-h-9 items-center justify-center rounded-xl border border-gray-300 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50'
+
 export function CoursesManager({ initialCourses }: Props) {
   const router = useRouter()
 
@@ -193,12 +204,14 @@ export function CoursesManager({ initialCourses }: Props) {
   const publishedCount = courses.filter(course => course.published).length
 
   return (
-    <section className='w-full flex flex-col gap-6'>
-      <header className='flex flex-col md:flex-row md:items-center md:justify-between gap-4'>
+    <section className='flex w-full min-w-0 flex-col gap-6 text-gray-900'>
+      <header className='flex flex-col gap-4 md:flex-row md:items-center md:justify-between'>
         <div>
-          <h1 className='text-2xl md:text-3xl font-bold'>Cursos</h1>
+          <h1 className='text-2xl font-bold text-gray-900 md:text-3xl'>
+            Cursos
+          </h1>
 
-          <p className='text-base-content/60 mt-2'>
+          <p className='mt-2 text-sm text-gray-500'>
             Gerencie os cursos e formações do portfólio.
           </p>
         </div>
@@ -206,36 +219,45 @@ export function CoursesManager({ initialCourses }: Props) {
         <button
           type='button'
           onClick={openCreateForm}
-          className='btn btn-primary'
+          className={primaryButtonClassName}
           disabled={isPending}>
           + Novo curso
         </button>
       </header>
 
       {error && (
-        <div role='alert' className='alert alert-error'>
-          <span>{error}</span>
+        <div
+          role='alert'
+          className='rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700'>
+          {error}
         </div>
       )}
 
       {success && (
-        <div role='status' className='alert alert-success'>
-          <span>{success}</span>
+        <div
+          role='status'
+          className='rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700'>
+          {success}
         </div>
       )}
 
       {formOpen && (
-        <div className='card bg-base-100 border border-base-300 shadow-sm'>
-          <div className='card-body'>
-            <h2 className='card-title'>
-              {editingId ? 'Editar curso' : 'Cadastrar curso'}
-            </h2>
+        <div className='overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm'>
+          <div className='flex flex-col gap-5 p-5 sm:p-6'>
+            <div className='border-b border-gray-100 pb-4'>
+              <h2 className='text-lg font-bold text-gray-900'>
+                {editingId ? 'Editar curso' : 'Cadastrar curso'}
+              </h2>
+              <p className='mt-1 text-sm text-gray-500'>
+                Preencha as informações do curso abaixo.
+              </p>
+            </div>
 
             <form onSubmit={handleSubmit} className='flex flex-col gap-5'>
               <div className='flex flex-col gap-2'>
-                <label className='label font-semibold'>Título</label>
+                <label className={labelClassName}>Título</label>
                 <input
-                  className='input input-bordered w-full'
+                  className={inputClassName}
                   value={form.title}
                   onChange={e => handleChange('title', e.target.value)}
                   placeholder='Nome do curso'
@@ -244,9 +266,9 @@ export function CoursesManager({ initialCourses }: Props) {
               </div>
 
               <div className='flex flex-col gap-2'>
-                <label className='label font-semibold'>Descrição</label>
+                <label className={labelClassName}>Descrição</label>
                 <textarea
-                  className='textarea textarea-bordered w-full min-h-32'
+                  className={`${inputClassName} min-h-32 resize-y`}
                   value={form.description}
                   onChange={e => handleChange('description', e.target.value)}
                   placeholder='Descreva o curso ou formação'
@@ -254,22 +276,22 @@ export function CoursesManager({ initialCourses }: Props) {
                 />
               </div>
 
-              <div className='flex flex-col md:flex-row gap-4'>
-                <div className='flex-1 flex flex-col gap-2'>
-                  <label className='label font-semibold'>Badge</label>
+              <div className='flex flex-col gap-4 md:flex-row'>
+                <div className='flex flex-1 flex-col gap-2'>
+                  <label className={labelClassName}>Badge</label>
                   <input
-                    className='input input-bordered w-full'
+                    className={inputClassName}
                     value={form.badge}
                     onChange={e => handleChange('badge', e.target.value)}
                     placeholder='Ex.: 30 horas, Corporativo'
                   />
                 </div>
 
-                <div className='flex-1 flex flex-col gap-2'>
-                  <label className='label font-semibold'>Link externo</label>
+                <div className='flex flex-1 flex-col gap-2'>
+                  <label className={labelClassName}>Link externo</label>
                   <input
                     type='url'
-                    className='input input-bordered w-full'
+                    className={inputClassName}
                     value={form.link || ''}
                     onChange={e => handleChange('link', e.target.value)}
                     placeholder='https://...'
@@ -287,11 +309,11 @@ export function CoursesManager({ initialCourses }: Props) {
               </div>
 
               <div className='flex flex-col gap-2'>
-                <label className='label font-semibold'>
+                <label className={labelClassName}>
                   Tags (separadas por vírgula)
                 </label>
                 <input
-                  className='input input-bordered w-full'
+                  className={inputClassName}
                   value={form.tags.join(', ')}
                   onChange={e =>
                     setForm(current => ({
@@ -307,43 +329,45 @@ export function CoursesManager({ initialCourses }: Props) {
 
                 <div className='flex flex-wrap gap-2'>
                   {form.tags.map(tag => (
-                    <span key={tag} className='badge badge-outline'>
+                    <span
+                      key={tag}
+                      className='inline-flex rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700'>
                       {tag}
                     </span>
                   ))}
                 </div>
               </div>
 
-              <div className='flex flex-col sm:flex-row sm:items-center gap-4'>
-                <div className='flex flex-col gap-2 w-full sm:w-40'>
-                  <label className='label font-semibold'>Ordem</label>
+              <div className='flex flex-col gap-4 sm:flex-row sm:items-end'>
+                <div className='flex w-full flex-col gap-2 sm:w-40'>
+                  <label className={labelClassName}>Ordem</label>
                   <input
                     type='number'
                     min={0}
-                    className='input input-bordered w-full'
+                    className={inputClassName}
                     value={form.order}
                     onChange={e => handleChange('order', e.target.value)}
                     required
                   />
                 </div>
 
-                <label className='label cursor-pointer justify-start gap-3 sm:mt-7'>
+                <label className='flex cursor-pointer items-center gap-3 pb-2'>
                   <input
                     type='checkbox'
-                    className='toggle toggle-primary'
+                    className='h-4 w-4 rounded border-gray-300 accent-blue-700'
                     checked={form.published}
                     onChange={e => handleChange('published', e.target.checked)}
                   />
-                  <span className='label-text font-medium'>
+                  <span className='text-sm font-medium text-gray-700'>
                     Publicar no site
                   </span>
                 </label>
               </div>
 
-              <div className='flex flex-col-reverse sm:flex-row justify-end gap-3 mt-3'>
+              <div className='mt-3 flex flex-col-reverse justify-end gap-3 border-t border-gray-100 pt-5 sm:flex-row'>
                 <button
                   type='button'
-                  className='btn btn-ghost'
+                  className={secondaryButtonClassName}
                   onClick={resetForm}
                   disabled={isPending}>
                   Cancelar
@@ -351,11 +375,11 @@ export function CoursesManager({ initialCourses }: Props) {
 
                 <button
                   type='submit'
-                  className='btn btn-primary'
+                  className={primaryButtonClassName}
                   disabled={isPending}>
                   {isPending ? (
                     <>
-                      <span className='loading loading-spinner loading-sm' />
+                      <span className='h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white' />
                       Salvando...
                     </>
                   ) : editingId ? (
@@ -370,77 +394,85 @@ export function CoursesManager({ initialCourses }: Props) {
         </div>
       )}
 
-      <div className='w-full overflow-x-auto rounded-xl border border-base-300 bg-base-100'>
+      <div className='w-full overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm'>
         {courses.length === 0 ? (
-          <div className='flex flex-col items-center text-center gap-3 py-16 px-6'>
+          <div className='flex flex-col items-center gap-3 px-6 py-16 text-center'>
             <span className='text-4xl'>🎓</span>
-            <h3 className='font-bold text-lg'>Nenhum curso cadastrado</h3>
-            <p className='text-base-content/60'>
+            <h3 className='text-lg font-bold text-gray-900'>
+              Nenhum curso cadastrado
+            </h3>
+            <p className='text-sm text-gray-500'>
               Adicione seu primeiro curso ou formação.
             </p>
             <button
               type='button'
-              className='btn btn-primary btn-sm'
+              className={`${primaryButtonClassName} min-h-9 px-3 py-1.5 text-xs`}
               onClick={openCreateForm}>
               Criar curso
             </button>
           </div>
         ) : (
-          <table className='table'>
-            <thead>
-              <tr>
-                <th>Curso</th>
-                <th>Badge</th>
-                <th>Status</th>
-                <th>Ordem</th>
-                <th className='text-right'>Ações</th>
+          <table className='w-full min-w-[760px] border-collapse text-left text-sm'>
+            <thead className='bg-gray-50'>
+              <tr className='text-xs uppercase tracking-wide text-gray-500'>
+                <th className='px-4 py-3 font-semibold'>Curso</th>
+                <th className='px-4 py-3 font-semibold'>Badge</th>
+                <th className='px-4 py-3 font-semibold'>Status</th>
+                <th className='px-4 py-3 font-semibold'>Ordem</th>
+                <th className='px-4 py-3 text-right font-semibold'>Ações</th>
               </tr>
             </thead>
 
-            <tbody>
+            <tbody className='divide-y divide-gray-100'>
               {courses.map(course => (
-                <tr key={course.id}>
-                  <td>
-                    <div className='flex items-center gap-3 min-w-64'>
+                <tr key={course.id} className='transition hover:bg-gray-50'>
+                  <td className='px-4 py-4'>
+                    <div className='flex min-w-64 items-center gap-3'>
                       {course.image ? (
                         <img
                           src={course.image}
                           alt=''
-                          className='w-14 h-14 rounded-lg object-cover'
+                          className='h-14 w-14 rounded-lg object-cover'
                         />
                       ) : (
-                        <div className='w-14 h-14 rounded-lg bg-base-200 flex items-center justify-center'>
+                        <div className='flex h-14 w-14 items-center justify-center rounded-lg bg-gray-100'>
                           🎓
                         </div>
                       )}
 
-                      <div className='flex flex-col gap-1'>
-                        <span className='font-semibold'>{course.title}</span>
-                        <span className='text-xs opacity-60'>
+                      <div className='flex min-w-0 flex-col gap-1'>
+                        <span className='font-semibold text-gray-900'>
+                          {course.title}
+                        </span>
+                        <span className='text-xs text-gray-500'>
                           {course.tags?.join(' · ')}
                         </span>
                       </div>
                     </div>
                   </td>
 
-                  <td>{course.badge || '—'}</td>
+                  <td className='px-4 py-4 text-gray-600'>
+                    {course.badge || '—'}
+                  </td>
 
-                  <td>
+                  <td className='px-4 py-4'>
                     <span
-                      className={`badge ${
-                        course.published ? 'badge-success' : 'badge-ghost'
+                      className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${
+                        course.published
+                          ? 'border border-green-200 bg-green-50 text-green-700'
+                          : 'border border-gray-200 bg-gray-100 text-gray-600'
                       }`}>
                       {course.published ? 'Publicado' : 'Rascunho'}
                     </span>
                   </td>
 
-                  <td>{course.order}</td>
+                  <td className='px-4 py-4 text-gray-600'>{course.order}</td>
 
-                  <td>
+                  <td className='px-4 py-4'>
                     <div className='flex justify-end gap-2'>
                       <button
                         type='button'
-                        className='btn btn-sm btn-ghost'
+                        className={secondaryButtonClassName}
                         onClick={() => openEditForm(course)}
                         disabled={isPending}>
                         Editar
@@ -448,8 +480,10 @@ export function CoursesManager({ initialCourses }: Props) {
 
                       <button
                         type='button'
-                        className={`btn btn-sm ${
-                          course.published ? 'btn-warning' : 'btn-success'
+                        className={`inline-flex min-h-9 items-center justify-center rounded-xl border px-3 py-1.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                          course.published
+                            ? 'border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100'
+                            : 'border-green-200 bg-green-50 text-green-700 hover:bg-green-100'
                         }`}
                         onClick={() => handleToggleStatus(course)}
                         disabled={isPending}>
@@ -458,7 +492,7 @@ export function CoursesManager({ initialCourses }: Props) {
 
                       <button
                         type='button'
-                        className='btn btn-sm btn-error btn-outline'
+                        className='inline-flex min-h-9 items-center justify-center rounded-xl border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50'
                         onClick={() => handleDelete(course)}
                         disabled={isPending}>
                         Excluir
@@ -472,7 +506,7 @@ export function CoursesManager({ initialCourses }: Props) {
         )}
       </div>
 
-      <div className='flex flex-wrap gap-4 text-sm text-base-content/60'>
+      <div className='flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-500'>
         <span>Total: {courses.length}</span>
         <span>Publicados: {publishedCount}</span>
         <span>Rascunhos: {courses.length - publishedCount}</span>

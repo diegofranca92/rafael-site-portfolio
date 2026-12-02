@@ -68,24 +68,24 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
   return (
     <section
       id='depoimentos'
-      className='w-full flex flex-col items-center gap-8 px-4 md:px-8 py-20'>
-      <div className='text-center max-w-3xl'>
-        <span className='text-sm font-semibold uppercase tracking-widest text-blue-700'>
+      className='w-full flex flex-col items-center gap-6 px-4 md:px-8 py-12 md:py-16'>
+      <div className='text-center max-w-2xl'>
+        <span className='text-xs font-semibold uppercase tracking-[0.2em] text-amber-400'>
           Reconhecimento
         </span>
 
-        <h2 className='text-3xl md:text-4xl font-bold mt-3'>
+        <h2 className='text-2xl sm:text-3xl font-bold mt-2 text-white'>
           O que dizem sobre meu trabalho
         </h2>
 
-        <p className='text-gray-500 mt-4'>
-          Experiências e percepções de pessoas que já caminharam comigo em
-          projetos, formações e iniciativas de transformação.
+        <p className='text-xs sm:text-sm text-gray-400 mt-3 leading-relaxed'>
+          Experiências de pessoas que já caminharam comigo em projetos,
+          formações e iniciativas de transformação.
         </p>
       </div>
 
       <div
-        className='w-full max-w-5xl'
+        className='w-full max-w-4xl'
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
         onFocusCapture={() => setIsPaused(true)}
@@ -97,93 +97,91 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
         <div
           ref={carouselRef}
           onScroll={handleScroll}
-          className='carousel w-full scroll-smooth snap-x snap-mandatory rounded-3xl scrollbar-none [&::-webkit-scrollbar]:hidden'>
-          {testimonials.map(testimonial => (
-            <div
-              key={testimonial.id}
-              className='carousel-item w-full shrink-0 snap-center'>
-              <article className='w-full min-h-full bg-white border border-gray-200 rounded-3xl shadow-sm p-6 md:p-12 flex flex-col'>
-                <div
-                  aria-hidden='true'
-                  className='text-6xl md:text-7xl leading-none font-serif text-blue-700'>
-                  “
-                </div>
+          className='carousel w-full scroll-smooth snap-x snap-mandatory rounded-xl scrollbar-none [&::-webkit-scrollbar]:hidden'>
+          {testimonials.map(testimonial => {
+            const imageSrc =
+              testimonial.image ||
+              'https://placehold.co/120x120/252525/f5c26f?text=Foto'
 
-                <p className='text-gray-700 text-base md:text-lg leading-relaxed whitespace-pre-line mt-4'>
-                  {testimonial.text}
-                </p>
+            return (
+              <div
+                key={testimonial.id}
+                className='carousel-item w-full shrink-0 snap-center px-1'>
+                <article className='w-full min-w-0 rounded-xl bg-[#303030] shadow-lg p-5 sm:p-6 md:p-7 flex flex-col'>
+                  <div className='flex items-center justify-between gap-3'>
+                    <span className='text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-amber-400'>
+                      Depoimento
+                    </span>
 
-                <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-t border-gray-100 pt-6 mt-8'>
-                  <div className='flex items-center gap-4 min-w-0'>
-                    {testimonial.image ? (
-                      <Image
-                        src={testimonial.image}
-                        alt={`Foto de ${testimonial.name}`}
-                        width={64}
-                        height={64}
-                        unoptimized
-                        className='w-16 h-16 rounded-full object-cover shrink-0'
-                      />
-                    ) : (
-                      <div className='w-16 h-16 rounded-full bg-blue-50 text-blue-700 flex items-center justify-center shrink-0'>
+                    <span
+                      aria-hidden='true'
+                      className='text-4xl leading-none font-serif text-amber-400/80'>
+                      “
+                    </span>
+                  </div>
+
+                  <p className='text-gray-200 text-sm sm:text-base leading-relaxed whitespace-pre-line mt-1 wrap-break-word'>
+                    {testimonial.text}
+                  </p>
+
+                  <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-white/10 pt-4 mt-5'>
+                    <div className='flex items-center gap-3 min-w-0'>
+                      <div className='relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden shrink-0 bg-[#252525]'>
+                        <Image
+                          src={imageSrc}
+                          alt={
+                            testimonial.image
+                              ? `Foto de ${testimonial.name}`
+                              : `Imagem ilustrativa de ${testimonial.name}`
+                          }
+                          fill
+                          sizes='48px'
+                          unoptimized
+                          className='object-cover'
+                        />
+                      </div>
+
+                      <div className='min-w-0'>
+                        <h3 className='font-bold text-white text-sm wrap-break-word'>
+                          {testimonial.name}
+                        </h3>
+
+                        <p className='text-xs text-gray-400 mt-0.5 wrap-break-word'>
+                          {testimonial.role}
+                        </p>
+                      </div>
+                    </div>
+
+                    {testimonial.linkedin && (
+                      <a
+                        href={testimonial.linkedin}
+                        target='_blank'
+                        rel='noopener noreferrer'
+                        className='inline-flex items-center justify-center gap-2 rounded-lg bg-[#252525] px-3 py-2 text-xs font-semibold text-gray-300 hover:text-amber-300 transition-colors shrink-0'>
                         <svg
                           xmlns='http://www.w3.org/2000/svg'
                           viewBox='0 0 24 24'
-                          fill='none'
-                          stroke='currentColor'
-                          strokeWidth='1.5'
-                          className='w-8 h-8'
+                          fill='currentColor'
+                          className='w-4 h-4'
                           aria-hidden='true'>
-                          <path
-                            strokeLinecap='round'
-                            strokeLinejoin='round'
-                            d='M20 21a8 8 0 0 0-16 0'
-                          />
-                          <circle cx='12' cy='8' r='4' />
+                          <path d='M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM3.555 20.452h3.564V9H3.555v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z' />
                         </svg>
-                      </div>
+                        Ver perfil
+                      </a>
                     )}
-
-                    <div className='min-w-0'>
-                      <h3 className='font-bold text-gray-900 text-lg'>
-                        {testimonial.name}
-                      </h3>
-
-                      <p className='text-sm text-gray-500 mt-1'>
-                        {testimonial.role}
-                      </p>
-                    </div>
                   </div>
-
-                  {testimonial.linkedin && (
-                    <a
-                      href={testimonial.linkedin}
-                      target='_blank'
-                      rel='noopener noreferrer'
-                      className='btn btn-outline btn-sm border-blue-700 text-blue-700 hover:bg-blue-700 hover:text-white shrink-0'>
-                      <svg
-                        xmlns='http://www.w3.org/2000/svg'
-                        viewBox='0 0 24 24'
-                        fill='currentColor'
-                        className='w-4 h-4'
-                        aria-hidden='true'>
-                        <path d='M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM3.555 20.452h3.564V9H3.555v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z' />
-                      </svg>
-                      Ver perfil
-                    </a>
-                  )}
-                </div>
-              </article>
-            </div>
-          ))}
+                </article>
+              </div>
+            )
+          })}
         </div>
 
-        <div className='flex flex-col sm:flex-row items-center justify-between gap-5 mt-8'>
-          <div className='flex items-center gap-3'>
+        <div className='flex flex-col sm:flex-row items-center justify-between gap-4 mt-5'>
+          <div className='flex items-center gap-2'>
             <button
               type='button'
               onClick={() => goToSlide(currentIndex - 1)}
-              className='btn btn-circle btn-sm md:btn-md btn-outline bg-amber-50 hover:bg-amber-500 hover:border-amber-500 hover:text-white'
+              className='btn btn-circle btn-sm border-0 bg-[#303030] text-white hover:bg-amber-400 hover:text-[#252525]'
               aria-label='Depoimento anterior'>
               ❮
             </button>
@@ -191,7 +189,7 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
             <button
               type='button'
               onClick={() => goToSlide(currentIndex + 1)}
-              className='btn btn-circle btn-sm md:btn-md btn-outline bg-amber-50 hover:bg-amber-500 hover:border-amber-500 hover:text-white'
+              className='btn btn-circle btn-sm border-0 bg-[#303030] text-white hover:bg-amber-400 hover:text-[#252525]'
               aria-label='Próximo depoimento'>
               ❯
             </button>
@@ -207,14 +205,14 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
                 aria-current={currentIndex === index ? 'true' : undefined}
                 className={`h-2 rounded-full transition-all duration-300 ${
                   currentIndex === index
-                    ? 'w-8 bg-blue-700'
-                    : 'w-2 bg-gray-300 hover:bg-gray-500'
+                    ? 'w-7 bg-amber-400'
+                    : 'w-2 bg-gray-600 hover:bg-amber-300'
                 }`}
               />
             ))}
           </div>
 
-          <span className='text-sm text-gray-500 tabular-nums'>
+          <span className='text-xs text-gray-400 tabular-nums'>
             {String(currentIndex + 1).padStart(2, '0')} /{' '}
             {String(testimonials.length).padStart(2, '0')}
           </span>
