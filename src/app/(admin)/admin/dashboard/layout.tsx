@@ -1,4 +1,4 @@
-import AdminSidebar from '../page'
+import AdminSidebar from '../components/AdminSidebar'
 
 export default function DashboardLayout({
   children
