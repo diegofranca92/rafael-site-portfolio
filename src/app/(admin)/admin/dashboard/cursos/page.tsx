@@ -1,8 +1,9 @@
 import { auth } from '@/src/auth'
 import { redirect } from 'next/navigation'
 
-import { getCourses } from '@/src/lib/actions/courses'
 import { CoursesManager } from '../../components/CoursesManager'
+
+export const dynamic = 'force-dynamic'
 
 export default async function CoursesPage() {
   const session = await auth()
@@ -16,6 +17,7 @@ export default async function CoursesPage() {
     redirect('/admin')
   }
 
+  const { getCourses } = await import('@/src/lib/actions/courses')
   const courses = await getCourses()
 
   return (
