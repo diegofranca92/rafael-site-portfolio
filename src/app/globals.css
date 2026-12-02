@@ -54,28 +54,40 @@ body {
 #header {
   position: relative;
   isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
 
   background-image: url('/assets/topo.jpg');
   background-size: cover;
-  background-position: center;
+  background-position: center center;
   background-repeat: no-repeat;
-  background-attachment: scroll; /* Evita o zoom bugado no celular */
+  background-attachment: scroll;
   background-color: #e1bb3f;
 }
 
-/* Ativa o efeito parallax (fixed) apenas em telas maiores */
-@media (min-width: 768px) {
-  #header {
-    background-attachment: fixed;
-  }
-}
-
+/* Camada escura sobre a imagem */
 #header::before {
   content: '';
   position: absolute;
   inset: 0;
   background: rgba(0, 0, 0, 0.45);
   z-index: -1;
+  pointer-events: none;
+}
+
+/* Parallax apenas em telas maiores */
+@media (min-width: 768px) {
+  #header {
+    background-attachment: fixed;
+  }
+}
+
+/* Evita que a imagem fique fixa em dispositivos touch */
+@media (hover: none) and (pointer: coarse) {
+  #header {
+    background-attachment: scroll;
+  }
 }
 
 @keyframes scroll-left {

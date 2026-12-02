@@ -1,7 +1,7 @@
 ### TODO:
 
 
-- [ ] Integrar o Front
+- [x] Integrar o Front
 - [ ] Ajustar Tamanho maximo do Layout principal
 - [ ] Ajustar tamanho das imagens
 - [ ] Otimizar imagens e outras coisas pra melhorar desenpenho e SEO
