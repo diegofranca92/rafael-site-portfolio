@@ -19,7 +19,7 @@ export async function deleteImageKitFile(
   try {
     const file = await imagekit.files.get(fileId)
 
-    if (!file.filePath.startsWith(FOLDERS[folder])) {
+    if (!file.filePath?.startsWith(FOLDERS[folder])) {
       console.error('ImageKit: arquivo fora da pasta esperada.')
       return
     }

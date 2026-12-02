@@ -70,7 +70,7 @@ export async function POST(request: NextRequest) {
     const buffer = Buffer.from(await file.arrayBuffer())
 
     const uploaded = await imagekit.files.upload({
-      file: buffer,
+      file: `data:${file.type};base64,${buffer.toString('base64')}`,
       fileName,
       folder: FOLDERS[folder],
       useUniqueFileName: true,
@@ -114,7 +114,7 @@ export async function DELETE(request: NextRequest) {
     // Confere se o arquivo realmente pertence à pasta esperada.
     const file = await imagekit.files.get(fileId)
 
-    if (!file.filePath.startsWith(`${FOLDERS[folder]}/`)) {
+    if (!file.filePath?.startsWith(`${FOLDERS[folder]}/`)) {
       return jsonError('Arquivo não pertence à pasta informada.', 403)
     }
 
