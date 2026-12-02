@@ -3,69 +3,29 @@
 import Image from 'next/image'
 import { useRef } from 'react'
 
-const courses = [
-  {
-    title: 'Letramento Racial Haleon',
-    description:
-      'Trilha de conhecimento em parceria com a Diverse Soluções sobre relações étnico-raciais e liderança inclusiva, voltada para alta e média liderança e colaboradores.',
-    image: '/assets/cursos/1.png',
-    badge: 'Corporativo',
-    tags: ['Letramento Racial', 'Liderança Inclusiva', 'Diversidade']
-  },
-  {
-    title: 'Letramento Racial Suzano',
-    description:
-      'Trilha de letramento racial e práticas antirracistas no espaço corporativo, desenvolvida para o Grupo de Afinidade Racial da Suzano, em Imperatriz/MA.',
-    image: '/assets/cursos/2.png',
-    badge: 'Corporativo',
-    tags: ['Letramento Racial', 'Práticas Antirracistas', 'Grupos de Afinidade']
-  },
-  {
-    title: 'Educação Antirracista para Educadores de Ubatuba',
-    description:
-      'Curso de 30 horas com os principais conceitos da educação das relações étnico-raciais e da educação antirracista, voltado para professores da rede municipal de Ubatuba.',
-    image: '/assets/cursos/3.png',
-    badge: '30 horas',
-    tags: ['Educação', 'Formação Docente', 'Educação Antirracista']
-  },
-  {
-    title: 'Educação Antirracista para Educadores de Santo Antônio dos Pinhais',
-    description:
-      'Curso de 30 horas com os principais conceitos da educação das relações étnico-raciais e da educação antirracista, voltado para professores da rede municipal de Santo Antônio dos Pinhais.',
-    image: '/assets/cursos/4.png',
-    badge: '30 horas',
-    tags: ['Educação', 'Formação Docente', 'Educação Antirracista']
-  },
-  {
-    title: 'Trilha de Conhecimento Antirracista — Instituto Alana',
-    description:
-      'Trilha de conhecimento antirracista de 10 horas, voltada para letramento racial, gestão inclusiva e promoção do combate ao racismo em espaços corporativos.',
-    image: '/assets/cursos/5.png',
-    badge: '10 horas',
-    tags: ['Letramento Racial', 'Gestão Inclusiva', 'Ambiente Corporativo']
-  }
-]
-export function Courses() {
+import type { Course } from '@/src/types/course'
+
+type CoursesProps = {
+  courses: Course[]
+}
+
+export function Courses({ courses }: CoursesProps) {
   const carouselRef = useRef<HTMLDivElement>(null)
 
   const goToCourse = (courseIndex: number) => {
     const carousel = carouselRef.current
+    if (!carousel) return
 
-    if (!carousel) {
-      return
-    }
-
-    const slide = carousel.children[courseIndex] as HTMLElement
-
-    if (!slide) {
-      return
-    }
+    const slide = carousel.children[courseIndex] as HTMLElement | undefined
+    if (!slide) return
 
     carousel.scrollTo({
       left: slide.offsetLeft,
       behavior: 'smooth'
     })
   }
+
+  if (courses.length === 0) return null
 
   return (
     <section
@@ -85,7 +45,7 @@ export function Courses() {
             const nextCourse = index === courses.length - 1 ? 0 : index + 1
 
             return (
-              <div key={course.title} className='carousel-item relative w-full'>
+              <div key={course.id} className='carousel-item relative w-full'>
                 <div className='w-full flex flex-col md:flex-row items-center justify-center gap-8 px-4'>
                   <div className='w-full md:w-1/2 max-w-125'>
                     <Image
@@ -93,6 +53,7 @@ export function Courses() {
                       alt={course.title}
                       width={400}
                       height={300}
+                      unoptimized={course.image.startsWith('http')}
                       className='w-full h-auto rounded-2xl'
                     />
                   </div>
@@ -119,6 +80,16 @@ export function Courses() {
                             </div>
                           ))}
                         </div>
+
+                        {course.link && (
+                          <a
+                            href={course.link}
+                            target='_blank'
+                            rel='noopener noreferrer'
+                            className='btn btn-primary btn-sm mt-4'>
+                            Acessar curso
+                          </a>
+                        )}
 
                         <div className='flex gap-4 mt-8'>
                           <button
@@ -149,7 +120,7 @@ export function Courses() {
         <div className='flex justify-center gap-2 mt-8'>
           {courses.map((course, index) => (
             <button
-              key={`indicator-${course.title}`}
+              key={`indicator-${course.id}`}
               type='button'
               onClick={() => goToCourse(index)}
               className='btn btn-xs btn-circle'
