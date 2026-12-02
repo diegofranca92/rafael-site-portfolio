@@ -1,8 +1,14 @@
 ### TODO:
 
 
+- [ ] Integrar o Front
+- [ ] Ajustar Tamanho maximo do Layout principal
+- [ ] Ajustar tamanho das imagens
+- [ ] Otimizar imagens e outras coisas pra melhorar desenpenho e SEO
+
+
 - [x] Fotos LinkedIn Depoimentos
-- [ ] Área Cadastros e login
+- [x] Área Cadastros e login
 - [ ] Alinhar fotos das publis com o Canva
 - [ ] Revisar todos os textos com o doc de Rafael de referencia
 - [ ] novas imagens Parceiros

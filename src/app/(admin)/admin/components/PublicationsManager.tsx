@@ -11,6 +11,7 @@ import {
 } from '@/src/lib/actions/publications'
 
 import type { Publication, PublicationInput } from '@/src/types/publication'
+import { ImageUploader } from './ImageUploader'
 
 const emptyForm: PublicationInput = {
   title: '',
@@ -18,6 +19,8 @@ const emptyForm: PublicationInput = {
   category: '',
   institution: '',
   image: '',
+  imageFileId: '',
+  imageFilePath: '',
   alt: '',
   link: '',
   order: 0,
@@ -295,27 +298,13 @@ export function PublicationsManager({ initialPublications }: Props) {
               </div>
 
               <div className='flex flex-col gap-2'>
-                <label className='label font-semibold'>URL da imagem</label>
-
-                <input
-                  type='url'
-                  className='input input-bordered w-full'
-                  placeholder='https://...'
+                <ImageUploader
+                  label='Imagem da publicação'
+                  folder='publicacoes'
                   value={form.image}
-                  onChange={e => handleChange('image', e.target.value)}
+                  onChange={url => handleChange('image', url)}
                   required
                 />
-
-                {form.image && (
-                  <div className='mt-2 rounded-xl overflow-hidden border max-w-xs'>
-                    {/* Preview da imagem */}
-                    <img
-                      src={form.image}
-                      alt='Preview da publicação'
-                      className='w-full h-48 object-cover'
-                    />
-                  </div>
-                )}
               </div>
 
               <div className='flex flex-col gap-2'>

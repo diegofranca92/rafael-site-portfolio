@@ -42,9 +42,9 @@ export function Services() {
             'Informação é a base para a evolução da agenda de Diversidade, equidade racial e de gênero em qualquer empresa, minhas palestras já impactaram mais de 30 mil pessoas com NPS superior a 90. Agende já!'
         },
         {
-          title: 'Gestão e mentoria de Grupos de Afinidade',
+          title: 'Gestão de Grupos de Afinidade e Mentoria de Liderança',
           description:
-            'Estruturo e mentoro grupos de afinidade para que deixem de ser apenas espaços de convivência e tornem-se instâncias estratégicas de mudança. Apoio na definição de governança, planos de ação e letramento dos integrantes.'
+            'Estruturo grupos de afinidade para que deixem de ser apenas espaços de convivência e tornem-se instâncias estratégicas de mudança definindo governança, planos de ação e letramento dos integrantes. Mentoria especializado em lideranças que buscam promover diversidade, inclusão e pertencimento em suas equipes.'
         }
       ]
     },
