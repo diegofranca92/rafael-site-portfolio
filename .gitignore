@@ -39,3 +39,4 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+freelas-dev-firebase-adminsdk-fbsvc-fd2d0332ba.json

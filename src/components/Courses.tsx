@@ -30,101 +30,139 @@ export function Courses({ courses }: CoursesProps) {
   return (
     <section
       id='cursos'
-      className='w-full flex flex-col items-center justify-center gap-4 mt-8 px-4 py-20'>
-      <h2 className='text-2xl font-bold'>Cursos</h2>
+      className='w-full flex flex-col items-center gap-5 mt-8 px-4 py-12 md:py-16'>
+      <div className='text-center max-w-3xl'>
+        <span className='text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-amber-400'>
+          Formação e conhecimento
+        </span>
 
-      <p className='text-lg text-center'>
-        Aqui você encontrará informações sobre os cursos que ofereço.
-      </p>
+        <h2 className='text-2xl sm:text-3xl md:text-4xl font-bold mt-3 text-white'>
+          Cursos
+        </h2>
 
-      <div className='w-full max-w-7xl p-4 md:p-8 rounded-3xl'>
-        <div ref={carouselRef} className='carousel w-full scroll-smooth'>
+        <p className='text-sm sm:text-base text-gray-400 mt-3 leading-relaxed'>
+          Aqui você encontrará informações sobre os cursos que ofereço.
+        </p>
+      </div>
+
+      <div className='w-full max-w-6xl mt-3'>
+        <div
+          ref={carouselRef}
+          className='carousel w-full scroll-smooth snap-x snap-mandatory'>
           {courses.map((course, index) => {
             const previousCourse = index === 0 ? courses.length - 1 : index - 1
 
             const nextCourse = index === courses.length - 1 ? 0 : index + 1
 
+            const imageSrc =
+              course.image ||
+              'https://placehold.co/600x800/252525/f5c26f?text=Curso'
+
             return (
-              <div key={course.id} className='carousel-item relative w-full'>
-                <div className='w-full flex flex-col md:flex-row items-center justify-center gap-8 px-4'>
-                  <div className='w-full md:w-1/2 max-w-125'>
-                    <Image
-                      src={course.image}
-                      alt={course.title}
-                      width={400}
-                      height={300}
-                      unoptimized={course.image.startsWith('http')}
-                      className='w-full h-auto rounded-2xl'
-                    />
-                  </div>
-
-                  <div className='w-full md:w-1/2 max-w-150'>
-                    <div className='card shadow-sm border border-gray-200'>
-                      <div className='card-body'>
-                        <h2 className='card-title'>
-                          {course.title}
-
-                          {course.badge && (
-                            <div className='badge badge-secondary'>
-                              {course.badge}
-                            </div>
-                          )}
-                        </h2>
-
-                        <p>{course.description}</p>
-
-                        <div className='card-actions justify-start mt-4'>
-                          {course.tags.map(tag => (
-                            <div key={tag} className='badge badge-outline'>
-                              {tag}
-                            </div>
-                          ))}
-                        </div>
-
-                        {course.link && (
-                          <a
-                            href={course.link}
-                            target='_blank'
-                            rel='noopener noreferrer'
-                            className='btn btn-primary btn-sm mt-4'>
-                            Acessar curso
-                          </a>
-                        )}
-
-                        <div className='flex gap-4 mt-8'>
-                          <button
-                            type='button'
-                            onClick={() => goToCourse(previousCourse)}
-                            className='btn btn-circle'
-                            aria-label='Curso anterior'>
-                            ❮
-                          </button>
-
-                          <button
-                            type='button'
-                            onClick={() => goToCourse(nextCourse)}
-                            className='btn btn-circle'
-                            aria-label='Próximo curso'>
-                            ❯
-                          </button>
-                        </div>
-                      </div>
+              <div
+                key={course.id}
+                className='carousel-item w-full shrink-0 snap-center px-1 sm:px-2'>
+                <article className='w-full min-w-0 flex flex-col md:flex-row items-center md:items-center gap-6 md:gap-10 rounded-2xl bg-[#303030] p-5 sm:p-7 md:p-8 shadow-lg'>
+                  <div className='w-full md:w-[38%] flex justify-center shrink-0'>
+                    <div className='relative w-full max-w-[220px] sm:max-w-[250px] md:max-w-[280px] aspect-[3/4]'>
+                      <Image
+                        src={imageSrc}
+                        alt={
+                          course.image
+                            ? course.title
+                            : `Imagem ilustrativa de ${course.title}`
+                        }
+                        fill
+                        unoptimized
+                        sizes='(max-width: 640px) 220px, (max-width: 768px) 250px, 280px'
+                        className='object-contain'
+                      />
                     </div>
                   </div>
-                </div>
+
+                  <div className='w-full min-w-0 md:flex-1 flex flex-col justify-center'>
+                    <div className='flex flex-wrap items-center gap-2 mb-3'>
+                      <span className='text-xs font-semibold uppercase tracking-wider text-amber-400'>
+                        Curso
+                      </span>
+
+                      {course.badge && (
+                        <span className='rounded-full bg-amber-400/10 px-3 py-1 text-xs font-semibold text-amber-300'>
+                          {course.badge}
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className='text-xl sm:text-2xl md:text-3xl font-bold text-white leading-snug wrap-break-word'>
+                      {course.title}
+                    </h3>
+
+                    <p className='text-sm sm:text-base leading-relaxed text-gray-300 mt-3 whitespace-pre-line wrap-break-word'>
+                      {course.description}
+                    </p>
+
+                    {course.tags.length > 0 && (
+                      <div className='flex flex-wrap gap-2 mt-4'>
+                        {course.tags.map(tag => (
+                          <span
+                            key={tag}
+                            className='rounded-full bg-[#252525] px-3 py-1.5 text-xs text-gray-300'>
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    {course.link && (
+                      <div className='mt-5'>
+                        <a
+                          href={course.link}
+                          target='_blank'
+                          rel='noopener noreferrer'
+                          className='btn btn-sm border-0 bg-amber-400 text-[#252525] hover:bg-amber-300'>
+                          Acessar curso
+                        </a>
+                      </div>
+                    )}
+
+                    <div className='flex items-center gap-3 mt-6 pt-4 border-t border-white/10'>
+                      <button
+                        type='button'
+                        onClick={() => goToCourse(previousCourse)}
+                        className='btn btn-circle btn-sm border-0 bg-[#252525] text-white hover:bg-amber-400 hover:text-[#252525]'
+                        aria-label='Curso anterior'>
+                        ❮
+                      </button>
+
+                      <button
+                        type='button'
+                        onClick={() => goToCourse(nextCourse)}
+                        className='btn btn-circle btn-sm border-0 bg-[#252525] text-white hover:bg-amber-400 hover:text-[#252525]'
+                        aria-label='Próximo curso'>
+                        ❯
+                      </button>
+
+                      <span className='text-xs text-gray-400 ml-1 tabular-nums'>
+                        {String(index + 1).padStart(2, '0')} /{' '}
+                        {String(courses.length).padStart(2, '0')}
+                      </span>
+                    </div>
+                  </div>
+                </article>
               </div>
             )
           })}
         </div>
 
-        <div className='flex justify-center gap-2 mt-8'>
+        <div className='flex justify-center flex-wrap gap-2 mt-6'>
           {courses.map((course, index) => (
             <button
               key={`indicator-${course.id}`}
               type='button'
               onClick={() => goToCourse(index)}
-              className='btn btn-xs btn-circle'
-              aria-label={`Ir para ${course.title}`}>
+              aria-label={`Ir para ${course.title}`}
+              aria-current={undefined}
+              className='w-8 h-8 rounded-full bg-[#303030] text-xs text-gray-300 hover:bg-amber-400 hover:text-[#252525] transition-colors'>
               {index + 1}
             </button>
           ))}

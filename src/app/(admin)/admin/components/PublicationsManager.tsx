@@ -31,6 +31,17 @@ type Props = {
   initialPublications: Publication[]
 }
 
+const inputClassName =
+  'w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100'
+
+const labelClassName = 'text-sm font-semibold text-gray-700'
+
+const primaryButtonClassName =
+  'inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50'
+
+const secondaryButtonClassName =
+  'inline-flex min-h-9 items-center justify-center rounded-xl border border-gray-300 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50'
+
 export function PublicationsManager({ initialPublications }: Props) {
   const router = useRouter()
 
@@ -202,13 +213,15 @@ export function PublicationsManager({ initialPublications }: Props) {
   }
 
   return (
-    <section className='w-full flex flex-col gap-6'>
+    <section className='flex w-full min-w-0 flex-col gap-6 text-gray-900'>
       {/* CABEÇALHO */}
-      <header className='flex flex-col md:flex-row md:items-center md:justify-between gap-4'>
+      <header className='flex flex-col gap-4 md:flex-row md:items-center md:justify-between'>
         <div>
-          <h1 className='text-2xl md:text-3xl font-bold'>Publicações</h1>
+          <h1 className='text-2xl font-bold text-gray-900 md:text-3xl'>
+            Publicações
+          </h1>
 
-          <p className='mt-2'>
+          <p className='mt-2 text-sm text-gray-500'>
             Gerencie os materiais, artigos e produções do portfólio.
           </p>
         </div>
@@ -216,7 +229,7 @@ export function PublicationsManager({ initialPublications }: Props) {
         <button
           type='button'
           onClick={openCreateForm}
-          className='btn btn-primary'
+          className={primaryButtonClassName}
           disabled={isPending}>
           + Nova publicação
         </button>
@@ -224,32 +237,42 @@ export function PublicationsManager({ initialPublications }: Props) {
 
       {/* FEEDBACK */}
       {error && (
-        <div className='alert alert-error'>
+        <div
+          role='alert'
+          className='rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700'>
           <span>{error}</span>
         </div>
       )}
 
       {success && (
-        <div className='alert alert-success'>
+        <div
+          role='status'
+          className='rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700'>
           <span>{success}</span>
         </div>
       )}
 
       {/* FORMULÁRIO */}
       {formOpen && (
-        <div className='card border shadow-sm'>
-          <div className='card-body'>
-            <h2 className='card-title'>
-              {editingId ? 'Editar publicação' : 'Nova publicação'}
-            </h2>
+        <div className='overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm'>
+          <div className='flex flex-col gap-5 p-5 sm:p-6'>
+            <div className='border-b border-gray-100 pb-4'>
+              <h2 className='text-lg font-bold text-gray-900'>
+                {editingId ? 'Editar publicação' : 'Nova publicação'}
+              </h2>
+
+              <p className='mt-1 text-sm text-gray-500'>
+                Preencha as informações da publicação abaixo.
+              </p>
+            </div>
 
             <form onSubmit={handleSubmit} className='flex flex-col gap-5'>
               <div className='flex flex-col gap-2'>
-                <label className='label font-semibold'>Título</label>
+                <label className={labelClassName}>Título</label>
 
                 <input
                   type='text'
-                  className='input input-bordered w-full'
+                  className={inputClassName}
                   placeholder='Título da publicação'
                   value={form.title}
                   onChange={e => handleChange('title', e.target.value)}
@@ -258,10 +281,10 @@ export function PublicationsManager({ initialPublications }: Props) {
               </div>
 
               <div className='flex flex-col gap-2'>
-                <label className='label font-semibold'>Descrição</label>
+                <label className={labelClassName}>Descrição</label>
 
                 <textarea
-                  className='textarea textarea-bordered w-full min-h-32'
+                  className={`${inputClassName} min-h-32 resize-y`}
                   placeholder='Descrição da publicação'
                   value={form.description}
                   onChange={e => handleChange('description', e.target.value)}
@@ -269,13 +292,13 @@ export function PublicationsManager({ initialPublications }: Props) {
                 />
               </div>
 
-              <div className='flex flex-col md:flex-row gap-4'>
-                <div className='flex flex-col gap-2 flex-1'>
-                  <label className='label font-semibold'>Categoria</label>
+              <div className='flex flex-col gap-4 md:flex-row'>
+                <div className='flex flex-1 flex-col gap-2'>
+                  <label className={labelClassName}>Categoria</label>
 
                   <input
                     type='text'
-                    className='input input-bordered w-full'
+                    className={inputClassName}
                     placeholder='Ex.: Livro, Cartilha, Artigo'
                     value={form.category}
                     onChange={e => handleChange('category', e.target.value)}
@@ -283,12 +306,12 @@ export function PublicationsManager({ initialPublications }: Props) {
                   />
                 </div>
 
-                <div className='flex flex-col gap-2 flex-1'>
-                  <label className='label font-semibold'>Instituição</label>
+                <div className='flex flex-1 flex-col gap-2'>
+                  <label className={labelClassName}>Instituição</label>
 
                   <input
                     type='text'
-                    className='input input-bordered w-full'
+                    className={inputClassName}
                     placeholder='Instituição ou veículo'
                     value={form.institution}
                     onChange={e => handleChange('institution', e.target.value)}
@@ -308,13 +331,13 @@ export function PublicationsManager({ initialPublications }: Props) {
               </div>
 
               <div className='flex flex-col gap-2'>
-                <label className='label font-semibold'>
+                <label className={labelClassName}>
                   Texto alternativo da imagem (Alt)
                 </label>
 
                 <input
                   type='text'
-                  className='input input-bordered w-full'
+                  className={inputClassName}
                   placeholder='Descreva a imagem para acessibilidade'
                   value={form.alt}
                   onChange={e => handleChange('alt', e.target.value)}
@@ -323,51 +346,51 @@ export function PublicationsManager({ initialPublications }: Props) {
               </div>
 
               <div className='flex flex-col gap-2'>
-                <label className='label font-semibold'>
+                <label className={labelClassName}>
                   Link externo (opcional)
                 </label>
 
                 <input
                   type='url'
-                  className='input input-bordered w-full'
+                  className={inputClassName}
                   placeholder='https://...'
                   value={form.link || ''}
                   onChange={e => handleChange('link', e.target.value)}
                 />
               </div>
 
-              <div className='flex flex-col md:flex-row md:items-center gap-4'>
-                <div className='flex flex-col gap-2 w-full md:w-40'>
-                  <label className='label font-semibold'>Ordem</label>
+              <div className='flex flex-col gap-4 md:flex-row md:items-end'>
+                <div className='flex w-full flex-col gap-2 md:w-40'>
+                  <label className={labelClassName}>Ordem</label>
 
                   <input
                     type='number'
                     min={0}
-                    className='input input-bordered w-full'
+                    className={inputClassName}
                     value={form.order}
                     onChange={e => handleChange('order', e.target.value)}
                     required
                   />
                 </div>
 
-                <label className='label cursor-pointer flex justify-start gap-3 mt-4 md:mt-7'>
+                <label className='flex cursor-pointer items-center gap-3 pb-2'>
                   <input
                     type='checkbox'
-                    className='toggle toggle-primary'
+                    className='h-4 w-4 rounded border-gray-300 accent-blue-700'
                     checked={form.published}
                     onChange={e => handleChange('published', e.target.checked)}
                   />
 
-                  <span className='label-text font-medium'>
+                  <span className='text-sm font-medium text-gray-700'>
                     Publicar no site
                   </span>
                 </label>
               </div>
 
-              <div className='flex flex-col-reverse sm:flex-row justify-end gap-3 mt-3'>
+              <div className='mt-3 flex flex-col-reverse justify-end gap-3 border-t border-gray-100 pt-5 sm:flex-row'>
                 <button
                   type='button'
-                  className='btn btn-ghost'
+                  className={secondaryButtonClassName}
                   onClick={resetForm}
                   disabled={isPending}>
                   Cancelar
@@ -375,11 +398,11 @@ export function PublicationsManager({ initialPublications }: Props) {
 
                 <button
                   type='submit'
-                  className='btn btn-primary'
+                  className={primaryButtonClassName}
                   disabled={isPending}>
                   {isPending ? (
                     <>
-                      <span className='loading loading-spinner loading-sm' />
+                      <span className='h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white' />
                       Salvando...
                     </>
                   ) : editingId ? (
@@ -395,77 +418,89 @@ export function PublicationsManager({ initialPublications }: Props) {
       )}
 
       {/* LISTAGEM */}
-      <div className='w-full overflow-x-auto rounded-xl border'>
+      <div className='w-full overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm'>
         {publications.length === 0 ? (
-          <div className='flex flex-col items-center justify-center py-16 px-6 text-center gap-3'>
+          <div className='flex flex-col items-center justify-center gap-3 px-6 py-16 text-center'>
             <span className='text-4xl'>📚</span>
 
-            <h3 className='font-bold text-lg'>Nenhuma publicação cadastrada</h3>
+            <h3 className='text-lg font-bold text-gray-900'>
+              Nenhuma publicação cadastrada
+            </h3>
 
-            <p className='text-content/60'>
+            <p className='text-sm text-gray-500'>
               Comece adicionando sua primeira publicação.
             </p>
 
             <button
               type='button'
-              className='btn btn-primary btn-sm mt-2'
+              className={`${primaryButtonClassName} min-h-9 px-3 py-1.5 text-xs`}
               onClick={openCreateForm}>
               Criar publicação
             </button>
           </div>
         ) : (
-          <table className='table'>
-            <thead>
-              <tr>
-                <th>Publicação</th>
-                <th>Instituição</th>
-                <th>Status</th>
-                <th>Ordem</th>
-                <th className='text-right'>Ações</th>
+          <table className='w-full min-w-[760px] border-collapse text-left text-sm'>
+            <thead className='bg-gray-50'>
+              <tr className='text-xs uppercase tracking-wide text-gray-500'>
+                <th className='px-4 py-3 font-semibold'>Publicação</th>
+                <th className='px-4 py-3 font-semibold'>Instituição</th>
+                <th className='px-4 py-3 font-semibold'>Status</th>
+                <th className='px-4 py-3 font-semibold'>Ordem</th>
+                <th className='px-4 py-3 text-right font-semibold'>Ações</th>
               </tr>
             </thead>
 
-            <tbody>
+            <tbody className='divide-y divide-gray-100'>
               {publications.map(publication => (
-                <tr key={publication.id}>
-                  <td>
-                    <div className='flex items-center gap-3 min-w-64'>
-                      <div className='avatar'>
-                        <div className='w-14 h-14 rounded-lg'>
-                          <img src={publication.image} alt={publication.alt} />
-                        </div>
+                <tr
+                  key={publication.id}
+                  className='transition hover:bg-gray-50'>
+                  <td className='px-4 py-4'>
+                    <div className='flex min-w-64 items-center gap-3'>
+                      <div className='h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-gray-100'>
+                        <img
+                          src={publication.image}
+                          alt={publication.alt}
+                          className='h-full w-full object-cover'
+                        />
                       </div>
 
-                      <div className='flex flex-col gap-1'>
-                        <span className='font-semibold'>
+                      <div className='flex min-w-0 flex-col gap-1'>
+                        <span className='font-semibold text-gray-900'>
                           {publication.title}
                         </span>
 
-                        <span className='text-xs opacity-60'>
+                        <span className='text-xs text-gray-500'>
                           {publication.category}
                         </span>
                       </div>
                     </div>
                   </td>
 
-                  <td>{publication.institution}</td>
+                  <td className='px-4 py-4 text-gray-600'>
+                    {publication.institution}
+                  </td>
 
-                  <td>
+                  <td className='px-4 py-4'>
                     <span
-                      className={`badge ${
-                        publication.published ? 'badge-success' : 'badge-ghost'
+                      className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${
+                        publication.published
+                          ? 'border border-green-200 bg-green-50 text-green-700'
+                          : 'border border-gray-200 bg-gray-100 text-gray-600'
                       }`}>
                       {publication.published ? 'Publicado' : 'Rascunho'}
                     </span>
                   </td>
 
-                  <td>{publication.order}</td>
+                  <td className='px-4 py-4 text-gray-600'>
+                    {publication.order}
+                  </td>
 
-                  <td>
+                  <td className='px-4 py-4'>
                     <div className='flex justify-end gap-2'>
                       <button
                         type='button'
-                        className='btn btn-sm btn-ghost'
+                        className={secondaryButtonClassName}
                         onClick={() => openEditForm(publication)}
                         disabled={isPending}
                         title='Editar'>
@@ -474,8 +509,10 @@ export function PublicationsManager({ initialPublications }: Props) {
 
                       <button
                         type='button'
-                        className={`btn btn-sm ${
-                          publication.published ? 'btn-warning' : 'btn-success'
+                        className={`inline-flex min-h-9 items-center justify-center rounded-xl border px-3 py-1.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                          publication.published
+                            ? 'border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100'
+                            : 'border-green-200 bg-green-50 text-green-700 hover:bg-green-100'
                         }`}
                         onClick={() => handleToggleStatus(publication)}
                         disabled={isPending}
@@ -487,7 +524,7 @@ export function PublicationsManager({ initialPublications }: Props) {
 
                       <button
                         type='button'
-                        className='btn btn-sm btn-error btn-outline'
+                        className='inline-flex min-h-9 items-center justify-center rounded-xl border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50'
                         onClick={() => handleDelete(publication)}
                         disabled={isPending}
                         title='Excluir'>
@@ -503,7 +540,7 @@ export function PublicationsManager({ initialPublications }: Props) {
       </div>
 
       {/* RESUMO */}
-      <div className='flex flex-wrap gap-3 text-sm'>
+      <div className='flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-500'>
         <span>Total: {publications.length}</span>
 
         <span>Publicadas: {publications.filter(p => p.published).length}</span>
