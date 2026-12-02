@@ -1,5 +1,5 @@
 import { Bio } from '@/src/components/Bio'
-import Carousel from '@/src/components/Carousel'
+import PublicationsCarousel from '@/src/components/Carousel'
 import { Contact } from '@/src/components/Contact'
 import { Courses } from '@/src/components/Courses'
 import { Newsletter } from '@/src/components/Newsletter'
@@ -8,9 +8,22 @@ import { Services } from '@/src/components/Services'
 import { Testimonials } from '@/src/components/Testimonials'
 import { Timeline } from '@/src/components/Timeline'
 import { TypewriterText } from '@/src/components/TypewriterText'
+
+import {
+  getActiveTestimonials,
+  getPublishedCourses,
+  getPublishedPublications
+} from '@/src/lib/data/public-content'
+
 import { PageLoader } from './PageLoader'
 
-export default function Home() {
+export default async function Home() {
+  const [publications, courses, testimonials] = await Promise.all([
+    getPublishedPublications(),
+    getPublishedCourses(),
+    getActiveTestimonials()
+  ])
+
   return (
     <div>
       <PageLoader />
@@ -39,40 +52,52 @@ export default function Home() {
         <h2 className='text-center text-2xl font-bold mt-8 uppercase'>
           Quem já caminhou comigo
         </h2>
+
         <PartnersCarousel />
       </section>
+
       <main className='flex flex-col flex-1 items-center justify-center gap-8'>
         <section
           id='servicos'
           className='flex flex-col items-center justify-center gap-4 min-h-dvh px-8 py-20'>
           <Services />
         </section>
+
         <section
           id='sobre'
           className='flex flex-col items-center justify-center gap-4 min-h-dvh px-8'>
           <div className='flex flex-col md:flex-row gap-4 justify-between'>
             <Bio />
+
             <div className='relative text-2xl'>
               <h3>
                 COMO CHEGUEI <br />
                 <span className='text-blue-700'>ATÉ AQUI</span>
               </h3>
+
               <Timeline />
             </div>
           </div>
         </section>
-        <section
-          id='publicacoes'
-          className='flex flex-col items-center justify-center gap-4 mt-8'>
-          <h2 className='text-2xl font-bold'>Publicações</h2>
-          <p className='text-lg'>
-            Aqui você encontrará minhas publicações mais recentes.
-          </p>
-          <Carousel />
-        </section>
-        <Courses />
-        <Testimonials />
+
+        {publications.length > 0 && (
+          <section className='w-full flex flex-col items-center justify-center gap-4 mt-8'>
+            <h2 className='text-2xl font-bold'>Publicações</h2>
+
+            <p className='text-lg text-center'>
+              Aqui você encontrará minhas publicações mais recentes.
+            </p>
+
+            <PublicationsCarousel publications={publications} />
+          </section>
+        )}
+
+        <Courses courses={courses} />
+
+        <Testimonials testimonials={testimonials} />
+
         <Newsletter />
+
         <Contact />
       </main>
     </div>
