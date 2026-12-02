@@ -278,17 +278,6 @@ export function TestimonialsManager({ initialTestimonials }: Props) {
 
               <div className='flex flex-col md:flex-row gap-4'>
                 <div className='flex-1 flex flex-col gap-2'>
-                  <label className='label font-semibold'>
-                    URL da foto (opcional)
-                  </label>
-                  <input
-                    type='url'
-                    className='input input-bordered w-full'
-                    value={form.image || ''}
-                    onChange={e => handleChange('image', e.target.value)}
-                    placeholder='https://...'
-                  />
-
                   <ImageUploader
                     label='Foto do depoente (opcional)'
                     folder='depoimentos'
@@ -311,19 +300,6 @@ export function TestimonialsManager({ initialTestimonials }: Props) {
                   />
                 </div>
               </div>
-
-              {form.image && (
-                <div className='flex items-center gap-3'>
-                  <img
-                    src={form.image}
-                    alt='Prévia da foto'
-                    className='w-16 h-16 rounded-full object-cover border border-base-300'
-                  />
-                  <span className='text-sm text-base-content/60'>
-                    Prévia da foto do depoente
-                  </span>
-                </div>
-              )}
 
               <div className='flex flex-col sm:flex-row sm:items-center gap-4'>
                 <div className='flex flex-col gap-2 w-full sm:w-40'>

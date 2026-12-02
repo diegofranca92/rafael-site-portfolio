@@ -278,23 +278,6 @@ export function CoursesManager({ initialCourses }: Props) {
               </div>
 
               <div className='flex flex-col gap-2'>
-                <label className='label font-semibold'>Imagem (URL)</label>
-                <input
-                  type='url'
-                  className='input input-bordered w-full'
-                  value={form.image}
-                  onChange={e => handleChange('image', e.target.value)}
-                  placeholder='https://...'
-                />
-
-                {form.image && (
-                  <img
-                    src={form.image}
-                    alt='Prévia do curso'
-                    className='w-full max-w-xs h-44 object-cover rounded-xl border border-base-300'
-                  />
-                )}
-
                 <ImageUploader
                   label='Imagem do curso'
                   folder='cursos'
