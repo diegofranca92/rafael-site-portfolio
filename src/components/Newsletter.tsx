@@ -20,7 +20,7 @@ export function Newsletter() {
         </p>
 
         <a
-          href='https://substack.com'
+          href='https://gota1985.substack.com/'
           target='_blank'
           rel='noopener noreferrer'
           className='group relative overflow-hidden px-6 py-4 border-2 border-amber-500 rounded-full font-medium text-amber-500 hover:text-white hover:border-amber-600 hover:-translate-y-1 hover:shadow-lg hover:shadow-amber-500/40 active:translate-y-0 active:scale-95 transition-all duration-300 ease-out self-start inline-flex items-center gap-3'>
@@ -41,8 +41,8 @@ export function Newsletter() {
       </div>
 
       <Image
-        src='https://placehold.co/1000x300'
-        alt='Grafismo'
+        src='/assets/newsletter.png'
+        alt='Newsletter'
         width={1000}
         height={300}
         className='w-full md:w-1/2 h-auto rounded-xl'
