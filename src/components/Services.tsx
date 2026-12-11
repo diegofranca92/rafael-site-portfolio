@@ -97,7 +97,7 @@ export function Services() {
       </div>
 
       <div className='max-w-5xl mx-auto flex flex-col gap-4'>
-        {audiences.map(audience => (
+        {audiences.map((audience, index) => (
           <details
             key={audience.title}
             open={index === 0}
