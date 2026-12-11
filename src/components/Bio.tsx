@@ -17,7 +17,7 @@ export function Bio() {
 
       <div className='relative w-full max-w-md mx-auto md:mx-0 aspect-[5/4] sm:aspect-[16/10] overflow-hidden rounded-2xl'>
         <Image
-          src='/assets/rafael.jpeg'
+          src='/assets/eu/rafael.jpeg'
           alt='Rafael Silva'
           fill
           sizes='(max-width: 768px) 100vw, 50vw'
