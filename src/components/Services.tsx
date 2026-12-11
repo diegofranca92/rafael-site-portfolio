@@ -97,18 +97,11 @@ export function Services() {
       </div>
 
       <div className='max-w-5xl mx-auto flex flex-col gap-4'>
-        {audiences.map((audience, index) => (
-          <div
+        {audiences.map(audience => (
+          <details
             key={audience.title}
-            className='collapse collapse-arrow rounded-2xl border border-white/10 bg-[#2d2d2d] transition-colors duration-300 hover:border-[#f5c26f]/40'>
-            <input
-              type='radio'
-              name='services-accordion'
-              defaultChecked={index === 0}
-              aria-label={audience.title}
-            />
-
-            <div className='collapse-title min-h-0 py-5 pr-12'>
+            className='collapse collapse-arrow rounded-2xl border border-white/10 bg-[#2d2d2d] transition-colors duration-300 hover:border-[#f5c26f]/40 group'>
+            <summary className='collapse-title min-h-0 py-5 pr-12 cursor-pointer list-none'>
               <div className='flex items-center gap-4 sm:gap-5'>
                 <div className='w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-xl bg-white/5 flex items-center justify-center p-2'>
                   <Image
@@ -130,7 +123,7 @@ export function Services() {
                   </p>
                 </div>
               </div>
-            </div>
+            </summary>
 
             <div className='collapse-content'>
               <div className='pt-2 pb-3'>
@@ -161,7 +154,7 @@ export function Services() {
                 </div>
               </div>
             </div>
-          </div>
+          </details>
         ))}
       </div>
     </section>
