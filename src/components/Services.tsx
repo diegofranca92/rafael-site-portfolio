@@ -100,6 +100,7 @@ export function Services() {
         {audiences.map(audience => (
           <details
             key={audience.title}
+            open={index === 0}
             className='collapse collapse-arrow rounded-2xl border border-white/10 bg-[#2d2d2d] transition-colors duration-300 hover:border-[#f5c26f]/40 group'>
             <summary className='collapse-title min-h-0 py-5 pr-12 cursor-pointer list-none'>
               <div className='flex items-center gap-4 sm:gap-5'>
