@@ -7,9 +7,9 @@ const partnerBanners = Array.from(
 
 export function PartnersCarousel() {
   return (
-    <div className='w-full overflow-hidden bg-[#e5e5e5] mt-8 py-4'>
+    <div className='w-full overflow-hidden bg-[#e5e5e5] mt-8'>
       <div
-        className='flex w-max items-center animate-scroll-left gap-8'
+        className='flex w-max items-center animate-scroll-left'
         aria-label='Parceiros'>
         {[...partnerBanners, ...partnerBanners].map((src, index) => (
           <Image
