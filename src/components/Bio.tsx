@@ -15,13 +15,14 @@ export function Bio() {
         </h2>
       </div>
 
-      <div className='relative w-full max-w-md mx-auto md:mx-0 aspect-[5/4] sm:aspect-[16/10] overflow-hidden rounded-2xl'>
+      <div className='w-full max-w-md mx-auto md:mx-0 overflow-hidden rounded-2xl'>
         <Image
           src='/assets/eu/rafael.jpeg'
           alt='Rafael Silva'
-          fill
+          width={800}
+          height={1000}
           sizes='(max-width: 768px) 100vw, 50vw'
-          className='object-cover object-center'
+          className='w-full h-auto'
         />
       </div>
 
