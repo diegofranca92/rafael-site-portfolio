@@ -19,8 +19,8 @@ export function Bio() {
         <Image
           src='/assets/eu/rafael.jpeg'
           alt='Rafael Silva'
-          width={800}
-          height={1000}
+          width={600}
+          height={800}
           sizes='(max-width: 768px) 100vw, 50vw'
           className='w-full h-auto'
         />
