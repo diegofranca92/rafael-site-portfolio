@@ -12,8 +12,27 @@ const unbounded = Unbounded({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://rafaelsilvaedu.com.br'),
+
   title: 'Rafael Silva',
-  description: 'Professor e Palestrante'
+  description: 'Professor e Palestrante',
+
+  openGraph: {
+    title: 'Rafael Silva',
+    description: 'Professor e Palestrante',
+    url: 'https://rafaelsilvaedu.com.br',
+    siteName: 'Rafael Silva',
+    images: [
+      {
+        url: '/assets/thumb.jpeg',
+        width: 1200,
+        height: 627,
+        alt: 'Rafael Silva'
+      }
+    ],
+    locale: 'pt_BR',
+    type: 'website'
+  }
 }
 
 export default function SiteLayout({
