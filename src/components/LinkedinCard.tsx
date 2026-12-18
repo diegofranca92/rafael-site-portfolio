@@ -55,7 +55,7 @@ export function LinkedinCard() {
         ${
           isMinimized
             ? 'w-16 h-16 sm:w-26 sm:h-26 gap-0 p-0 rounded-full'
-            : 'w-[min(290px,calc(100vw-24px))] sm:w-100 gap-3 sm:gap-4 p-2 sm:p-4 rounded-full'
+            : 'w-[min(250px,calc(100vw-24px))] sm:w-100 gap-2 sm:gap-4 p-1 sm:p-4 rounded-full'
         }
       `}>
       {/* Imagem */}
@@ -66,7 +66,7 @@ export function LinkedinCard() {
           ${
             isMinimized
               ? 'w-16 h-16 sm:w-26 sm:h-26'
-              : 'w-16 h-16 sm:w-30 sm:h-30'
+              : 'w-12 h-12 sm:w-30 sm:h-30'
           }
         `}>
         <Image
@@ -89,7 +89,7 @@ export function LinkedinCard() {
               : 'flex-1 opacity-100 scale-100'
           }
         `}>
-        <h2 className='text-base sm:text-2xl font-bold text-blue-700 whitespace-nowrap'>
+        <h2 className='text-sm sm:text-2xl font-bold text-blue-700 whitespace-nowrap'>
           Rafael Silva
         </h2>
 
@@ -103,11 +103,11 @@ export function LinkedinCard() {
           rel='noopener noreferrer'
           onClick={event => event.stopPropagation()}
           className='
-            flex items-center justify-center gap-2 sm:gap-4
-            w-fit mx-auto mt-2 sm:mt-4
+            flex items-center justify-center gap-1 sm:gap-4
+            w-fit mx-auto mt-1 sm:mt-4
             rounded-full bg-[#191919]
-            px-4 sm:px-6 py-2
-            text-xs sm:text-base text-white
+            px-3 sm:px-6 py-1.5 sm:py-2
+            text-[11px] sm:text-base text-white
             whitespace-nowrap
             transition-transform hover:scale-105
             hover:underline

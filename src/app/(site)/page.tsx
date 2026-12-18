@@ -48,6 +48,22 @@ export default async function Home() {
               práticas de gestão, políticas e experiências educativas de
               letramento racial, equidade e inclusão.
             </p>
+            <a
+              href='https://wa.me/5521976994685'
+              target='_blank'
+              rel='noopener noreferrer'
+              className='group relative mt-8 self-center inline-flex items-center justify-center gap-3 overflow-hidden rounded-full border border-[#f5c26f] bg-[#f5c26f] px-5 py-3 text-sm font-semibold text-[#252525] transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:bg-[#ffd27f] hover:shadow-[0_8px_24px_rgba(245,194,111,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5c26f] focus-visible:ring-offset-2 focus-visible:ring-offset-[#252525]'>
+              <svg
+                xmlns='http://www.w3.org/2000/svg'
+                viewBox='0 0 24 24'
+                fill='currentColor'
+                className='w-5 h-5 shrink-0'
+                aria-hidden='true'>
+                <path d='M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.331 4.985L2 22l5.188-1.361a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0 0 12.031 2zm5.817 14.252c-.245.69-1.425 1.319-1.976 1.402-.505.076-1.144.108-1.848-.116-.428-.136-.977-.318-1.679-.621-2.952-1.275-4.88-4.248-5.028-4.445-.147-.197-1.201-1.598-1.201-3.048 0-1.451.76-2.164 1.03-2.459.27-.295.589-.369.786-.369.196 0 .393.002.565.01.181.009.424-.069.663.506.245.59.834 2.038.908 2.185.073.148.122.32.024.516-.098.197-.147.32-.294.492-.148.172-.31.385-.442.517-.147.147-.301.307-.129.602.172.295.764 1.261 1.641 2.043 1.128 1.006 2.079 1.318 2.374 1.465.295.148.467.123.639-.074.172-.197.737-.86.933-1.155.197-.295.393-.246.663-.148.27.099 1.719.811 2.014.959.295.147.491.221.565.344.073.123.073.713-.172 1.403z' />
+              </svg>
+
+              <span>Vamos conversar</span>
+            </a>
           </div>
         </div>
       </section>

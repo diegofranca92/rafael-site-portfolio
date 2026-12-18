@@ -42,7 +42,7 @@ export function Services() {
         {
           title: 'Gestão de Grupos de Afinidade e Mentoria de Liderança',
           description:
-            'Estruturo grupos de afinidade para que deixem de ser apenas espaços de convivência e tornem-se instâncias estratégicas de mudança definindo governança, planos de ação e letramento dos integrantes. Mentoria especializado em lideranças que buscam promover diversidade, inclusão e pertencimento em suas equipes.'
+            'Estruturo grupos de afinidade para que deixem de ser apenas espaços de convivência e tornem-se instâncias estratégicas de mudança definindo governança, planos de ação e letramento dos integrantes. Mentoria especializada em lideranças que buscam promover diversidade, inclusão e pertencimento em suas equipes.'
         }
       ]
     },
@@ -60,6 +60,23 @@ export function Services() {
           title: 'Cursos, workshops e palestras',
           description:
             'A grande lacuna atual para implementação da educação antirracista é a formação docente, já executei mais de 40 palestras, workshops e trilhas de conhecimento (longas ou curtas, online e presenciais) para educadores. Atualmente, 3 secretarias já possuem cursos meus online de 20h e 30h voltadas exclusivamente para as dores e realidades locais.'
+        }
+      ]
+    },
+    {
+      title: 'PARA VOCÊ',
+      subtitle: 'Mentoria de carreira para pessoas negras',
+      graphic: '/assets/grafismos/Grafismo7.png',
+      services: [
+        {
+          title: 'Mentoria de carreira para pessoas negras',
+          description:
+            'Ser a única pessoa negra na sala não precisa significar caminhar só. Esta mentoria é um espaço de fortalecimento e estratégia para você ocupar lugares de decisão com segurança, reconhecer o valor da sua trajetória e seguir crescendo sem se apagar para caber.'
+        },
+        {
+          title: 'Mentoria para lideranças',
+          description:
+            'Como liderar equipes diversas, decidir com letramento racial e agir com firmeza diante do racismo? Em encontros individuais, construo com você um plano de desenvolvimento para uma liderança inclusiva, coerente e capaz de gerar pertencimento real no dia a dia do seu time.'
         }
       ]
     }

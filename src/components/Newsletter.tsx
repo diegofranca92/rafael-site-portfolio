@@ -26,7 +26,9 @@ export function Newsletter() {
           className='group relative overflow-hidden px-6 py-4 border-2 border-amber-500 rounded-full font-medium text-amber-500 hover:text-white hover:border-amber-600 hover:-translate-y-1 hover:shadow-lg hover:shadow-amber-500/40 active:translate-y-0 active:scale-95 transition-all duration-300 ease-out self-start inline-flex items-center gap-3'>
           <span className='absolute inset-0 w-0 bg-amber-600 transition-all duration-300 ease-out group-hover:w-full'></span>
 
-          <span className='relative z-10'>Inscreva-se</span>
+          <span className='relative z-10 text-sm uppercase'>
+            Saber mais sobre letramento racial
+          </span>
 
           <svg
             viewBox='0 0 22 26'
