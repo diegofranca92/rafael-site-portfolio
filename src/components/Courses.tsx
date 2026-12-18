@@ -41,7 +41,7 @@ export function Courses({ courses }: CoursesProps) {
         </h2>
 
         <p className='text-sm sm:text-base text-gray-400 mt-3 leading-relaxed'>
-          Aqui você encontrará informações sobre os cursos que ofereço.
+          Aqui você encontrará formações e cursos realizados.
         </p>
       </div>
 
@@ -113,39 +113,40 @@ export function Courses({ courses }: CoursesProps) {
                       </div>
                     )}
 
-                    {course.link && (
-                      <div className='mt-5'>
-                        <a
-                          href={course.link}
-                          target='_blank'
-                          rel='noopener noreferrer'
-                          className='btn btn-sm border-0 bg-amber-400 text-[#252525] hover:bg-amber-300'>
-                          Acessar curso
-                        </a>
+                    <div className='flex flex-col border-t border-white/10 mt-8'>
+                      {course.link && (
+                        <div className='mt-5'>
+                          <a
+                            href={course.link}
+                            target='_blank'
+                            rel='noopener noreferrer'
+                            className='btn btn-sm border-0 bg-amber-400 text-[#252525] hover:bg-amber-300'>
+                            Quero uma formação como esta
+                          </a>
+                        </div>
+                      )}
+                      <div className='flex items-center gap-3 mt-6 pt-4'>
+                        <button
+                          type='button'
+                          onClick={() => goToCourse(previousCourse)}
+                          className='btn btn-circle btn-sm border-0 bg-[#252525] text-white hover:bg-amber-400 hover:text-[#252525]'
+                          aria-label='Curso anterior'>
+                          ❮
+                        </button>
+
+                        <button
+                          type='button'
+                          onClick={() => goToCourse(nextCourse)}
+                          className='btn btn-circle btn-sm border-0 bg-[#252525] text-white hover:bg-amber-400 hover:text-[#252525]'
+                          aria-label='Próximo curso'>
+                          ❯
+                        </button>
+
+                        <span className='text-xs text-gray-400 ml-1 tabular-nums'>
+                          {String(index + 1).padStart(2, '0')} /{' '}
+                          {String(courses.length).padStart(2, '0')}
+                        </span>
                       </div>
-                    )}
-
-                    <div className='flex items-center gap-3 mt-6 pt-4 border-t border-white/10'>
-                      <button
-                        type='button'
-                        onClick={() => goToCourse(previousCourse)}
-                        className='btn btn-circle btn-sm border-0 bg-[#252525] text-white hover:bg-amber-400 hover:text-[#252525]'
-                        aria-label='Curso anterior'>
-                        ❮
-                      </button>
-
-                      <button
-                        type='button'
-                        onClick={() => goToCourse(nextCourse)}
-                        className='btn btn-circle btn-sm border-0 bg-[#252525] text-white hover:bg-amber-400 hover:text-[#252525]'
-                        aria-label='Próximo curso'>
-                        ❯
-                      </button>
-
-                      <span className='text-xs text-gray-400 ml-1 tabular-nums'>
-                        {String(index + 1).padStart(2, '0')} /{' '}
-                        {String(courses.length).padStart(2, '0')}
-                      </span>
                     </div>
                   </div>
                 </article>
