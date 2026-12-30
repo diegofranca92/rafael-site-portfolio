@@ -26,6 +26,38 @@ export function Bio() {
         />
       </div>
 
+      <div className='w-full max-w-md mx-auto md:mx-0 grid grid-cols-3 gap-3 sm:gap-4 items-center'>
+        <div className='relative aspect-[4/3] w-full overflow-hidden rounded-xl'>
+          <Image
+            src='/assets/eu/puc.png'
+            alt='PUC-Rio'
+            fill
+            sizes='(max-width: 768px) 33vw, 150px'
+            className='object-contain'
+          />
+        </div>
+
+        <div className='relative aspect-[4/3] w-full overflow-hidden rounded-xl'>
+          <Image
+            src='/assets/eu/usp.png'
+            alt='USP - Universidade de São Paulo'
+            fill
+            sizes='(max-width: 768px) 33vw, 150px'
+            className='object-contain'
+          />
+        </div>
+
+        <div className='relative aspect-[4/3] w-full overflow-hidden rounded-xl'>
+          <Image
+            src='/assets/eu/forbes.png'
+            alt='Forbes BLK'
+            fill
+            sizes='(max-width: 768px) 33vw, 150px'
+            className='object-contain'
+          />
+        </div>
+      </div>
+
       <div className='flex flex-col gap-4 text-sm sm:text-base text-gray-300 leading-relaxed'>
         <p>
           Construir uma cultura de equidade e promover uma educação antirracista

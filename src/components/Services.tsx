@@ -40,9 +40,9 @@ export function Services() {
             'Informação é a base para a evolução da agenda de Diversidade, equidade racial e de gênero em qualquer empresa, minhas palestras já impactaram mais de 30 mil pessoas com NPS superior a 90. Agende já!'
         },
         {
-          title: 'Gestão de Grupos de Afinidade e Mentoria de Liderança',
+          title: 'Gestão de Grupos de Afinidade',
           description:
-            'Estruturo grupos de afinidade para que deixem de ser apenas espaços de convivência e tornem-se instâncias estratégicas de mudança definindo governança, planos de ação e letramento dos integrantes. Mentoria especializada em lideranças que buscam promover diversidade, inclusão e pertencimento em suas equipes.'
+            'Estruturo grupos de afinidade para que deixem de ser apenas espaços de convivência e tornem-se instâncias estratégicas de mudança definindo governança, planos de ação e letramento dos integrantes.'
         }
       ]
     },
@@ -54,22 +54,22 @@ export function Services() {
         {
           title: 'Consultoria em Gestão Estratégica VAAR/Fundeb',
           description:
-            'Construo a busca pelas condicionalidades do VAAR em uma estratégia de transformação real para a rede. Apoio técnico para o desenho e implementação de políticas antirracistas, estruturação de planos de ação baseados em evidências, criação de protocolos de equidade e formação continuada para a melhoria efetiva dos processos pedagógicos e dos resultados de aprendizagem de alunos não brancos.'
+            'Apoio sua rede a integrar o cumprimento das condicionalidades do VAAR a uma estratégia de transformação da educação. Ofereço apoio técnico para formular e implementar políticas antirracistas, estruturar planos de ação baseados em evidências, criar protocolos de equidade e promover a formação continuada de educadores. O objetivo é aprimorar as práticas pedagógicas e melhorar os resultados de aprendizagem dos estudantes.'
         },
         {
           title: 'Cursos, workshops e palestras',
           description:
-            'A grande lacuna atual para implementação da educação antirracista é a formação docente, já executei mais de 40 palestras, workshops e trilhas de conhecimento (longas ou curtas, online e presenciais) para educadores. Atualmente, 3 secretarias já possuem cursos meus online de 20h e 30h voltadas exclusivamente para as dores e realidades locais.'
+            'A formação docente ainda é um dos principais desafios para a implementação da educação antirracista. Já realizei mais de 40 ações de formação para educadores, entre palestras, workshops e trilhas de conhecimento de curta e longa duração, nos formatos online e presencial. Hoje, três secretarias de educação contam com cursos online de 20 e 30 horas que desenvolvi a partir das necessidades e da realidade de cada rede. '
         }
       ]
     },
     {
       title: 'PARA VOCÊ',
-      subtitle: 'Mentoria de carreira para pessoas negras',
+      subtitle: 'Mentoria de carreira',
       graphic: '/assets/grafismos/Grafismo7.png',
       services: [
         {
-          title: 'Mentoria de carreira para pessoas negras',
+          title: 'Mentoria de carreira',
           description:
             'Ser a única pessoa negra na sala não precisa significar caminhar só. Esta mentoria é um espaço de fortalecimento e estratégia para você ocupar lugares de decisão com segurança, reconhecer o valor da sua trajetória e seguir crescendo sem se apagar para caber.'
         },
