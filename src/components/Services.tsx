@@ -31,13 +31,9 @@ export function Services() {
           description:
             'A grande lacuna atual para implementação da educação antirracista é a formação docente, já executei mais de 40 palestras, workshops e trilhas de conhecimento (longas ou curtas, online e presenciais) para educadores.',
           action: (
-            <a
-              href='https://wa.me/5521976994685'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='btn btn-sm md:btn-md mt-2 border-0 bg-amber-400 text-[#252525] hover:bg-amber-300'>
+            <span className='mt-2 border-0 text-amber-400 uppercase'>
               Agende já
-            </a>
+            </span>
           )
         },
         {
@@ -62,13 +58,9 @@ export function Services() {
           description:
             'Informação é a base para a evolução da agenda de Diversidade, equidade racial e de gênero em qualquer empresa, minhas palestras já impactaram mais de 30 mil pessoas com NPS superior a 90.',
           action: (
-            <a
-              href='https://wa.me/5521976994685'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='btn btn-sm md:btn-md mt-2 border-0 bg-amber-400 text-[#252525] hover:bg-amber-300'>
+            <span className='mt-2 border-0 text-amber-400 uppercase'>
               Agende já
-            </a>
+            </span>
           )
         },
         {
