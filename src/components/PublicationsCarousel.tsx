@@ -100,7 +100,9 @@ export default function PublicationsCarousel({
                     target='_blank'
                     rel='noopener noreferrer'
                     className='btn btn-sm md:btn-md mt-2 border-0 bg-amber-400 text-[#252525] hover:bg-amber-300'>
-                    Acessar publicação
+                    {item.link && item.category.includes('Livro')
+                      ? 'Compre aqui'
+                      : 'Acessar publicação'}
                   </a>
                 )}
               </div>
