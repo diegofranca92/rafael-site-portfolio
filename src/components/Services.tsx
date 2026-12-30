@@ -1,7 +1,21 @@
 import Image from 'next/image'
+import type { ReactNode } from 'react'
+
+type ServiceItem = {
+  title: string
+  description: string
+  action?: ReactNode
+}
+
+type Audience = {
+  title: string
+  subtitle: string
+  graphic: string
+  services: ServiceItem[]
+}
 
 export function Services() {
-  const audiences = [
+  const audiences: Audience[] = [
     {
       title: 'PARA SUA ESCOLA',
       subtitle: 'Estratégias pedagógicas e de gestão antirracista',
@@ -15,7 +29,16 @@ export function Services() {
         {
           title: 'Palestras e treinamento',
           description:
-            'A grande lacuna atual para implementação da educação antirracista é a formação docente, já executei mais de 40 palestras, workshops e trilhas de conhecimento (longas ou curtas, online e presenciais) para educadores.'
+            'A grande lacuna atual para implementação da educação antirracista é a formação docente, já executei mais de 40 palestras, workshops e trilhas de conhecimento (longas ou curtas, online e presenciais) para educadores.',
+          action: (
+            <a
+              href='https://wa.me/5521976994685'
+              target='_blank'
+              rel='noopener noreferrer'
+              className='btn btn-sm md:btn-md mt-2 border-0 bg-amber-400 text-[#252525] hover:bg-amber-300'>
+              Agende já
+            </a>
+          )
         },
         {
           title: 'Cartilhas e protocolos antirracistas',
@@ -37,7 +60,16 @@ export function Services() {
         {
           title: 'Treinamentos e palestras',
           description:
-            'Informação é a base para a evolução da agenda de Diversidade, equidade racial e de gênero em qualquer empresa, minhas palestras já impactaram mais de 30 mil pessoas com NPS superior a 90. Agende já!'
+            'Informação é a base para a evolução da agenda de Diversidade, equidade racial e de gênero em qualquer empresa, minhas palestras já impactaram mais de 30 mil pessoas com NPS superior a 90.',
+          action: (
+            <a
+              href='https://wa.me/5521976994685'
+              target='_blank'
+              rel='noopener noreferrer'
+              className='btn btn-sm md:btn-md mt-2 border-0 bg-amber-400 text-[#252525] hover:bg-amber-300'>
+              Agende já
+            </a>
+          )
         },
         {
           title: 'Gestão de Grupos de Afinidade',
@@ -165,6 +197,10 @@ export function Services() {
                           <p className='mt-3 text-sm text-gray-300 leading-relaxed'>
                             {service.description}
                           </p>
+
+                          {service.action && (
+                            <div className='mt-3'>{service.action}</div>
+                          )}
                         </div>
                       </div>
                     </article>
