@@ -29,12 +29,7 @@ export function Services() {
         {
           title: 'Palestras e treinamento',
           description:
-            'A grande lacuna atual para implementação da educação antirracista é a formação docente, já executei mais de 40 palestras, workshops e trilhas de conhecimento (longas ou curtas, online e presenciais) para educadores.',
-          action: (
-            <span className='mt-2 border-0 text-amber-400 uppercase'>
-              Agende já
-            </span>
-          )
+            'A grande lacuna atual para implementação da educação antirracista é a formação docente, já executei mais de 40 palestras, workshops e trilhas de conhecimento (longas ou curtas, online e presenciais) para educadores. Agende já'
         },
         {
           title: 'Cartilhas e protocolos antirracistas',
@@ -56,12 +51,7 @@ export function Services() {
         {
           title: 'Treinamentos e palestras',
           description:
-            'Informação é a base para a evolução da agenda de Diversidade, equidade racial e de gênero em qualquer empresa, minhas palestras já impactaram mais de 30 mil pessoas com NPS superior a 90.',
-          action: (
-            <span className='mt-2 border-0 text-amber-400 uppercase'>
-              Agende já
-            </span>
-          )
+            'Informação é a base para a evolução da agenda de Diversidade, equidade racial e de gênero em qualquer empresa, minhas palestras já impactaram mais de 30 mil pessoas com NPS superior a 90. Agende já'
         },
         {
           title: 'Gestão de Grupos de Afinidade',
